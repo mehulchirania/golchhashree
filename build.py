@@ -384,14 +384,6 @@ def home():
   </div>
 </section>
 
-<section class="trust" aria-label="Company facts">
-  <div class="wrap"><dl class="facts-strip">
-    <div><dt>Kolkata trading house</dt><dd><span class="pre">Since</span> <span class="num">2008</span></dd></div>
-    <div><dt>Product lines</dt><dd class="num">15</dd></div>
-    <div><dt>Industries served</dt><dd class="num">15</dd></div>
-  </dl></div>
-</section>
-
 <section aria-labelledby="h-prod">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-prod">Products</h2><p>Our main lines for PVC and polymer processors.</p></div>
@@ -404,6 +396,17 @@ def home():
   <div class="wrap">
     <div class="sec-head"><h2 id="h-ind">Industries we serve</h2></div>
     <ul class="chips-row">{inds}</ul>
+  </div>
+</section>
+
+<section class="about-sec" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-about">About us</h2><p>Imported PVC resin, stabilizers, plasticizers and masterbatches, supplied from Kolkata since 2008.</p></div>
+    <dl class="facts-strip">
+      <div><dt>Founded in Kolkata</dt><dd class="num">2008</dd></div>
+      <div><dt>Product lines</dt><dd class="num">15</dd></div>
+      <div><dt>Industries served</dt><dd class="num">15</dd></div>
+    </dl>
   </div>
 </section>
 

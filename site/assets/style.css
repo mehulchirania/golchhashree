@@ -147,13 +147,12 @@ section.tinted { background: var(--tint); }
 }
 
 /* ---------- facts row ---------- */
-.trust { padding-block: clamp(32px, 4.5vw, 56px) 0; }
-.facts-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(12px, 4vw, 48px); padding-inline: clamp(24px, 6vw, 80px); max-width: 860px; }
+.about-sec .sec-head { margin-bottom: 28px; }
+.facts-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(16px, 4vw, 48px); max-width: 600px; margin: 0; }
 .facts-strip > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
-.facts-strip dt { color: var(--muted); font-size: .875rem; line-height: 1.35; text-wrap: balance; }
-.facts-strip dd { margin: 0; font-size: clamp(1.5rem, 4.4vw, 2.75rem); font-weight: 750; font-stretch: 108%; letter-spacing: -.025em; line-height: 1; }
-.facts-strip .pre { font-size: .8125rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--muted); margin-right: 2px; }
-@media (max-width: 480px) { .facts-strip { padding-inline: 24px; gap: 0 12px; } .facts-strip dd { font-size: 1.5rem; } .facts-strip dt { font-size: .8125rem; } }
+.facts-strip dt { color: var(--muted); font-size: .9375rem; line-height: 1.35; text-wrap: balance; }
+.facts-strip dd { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; font-stretch: 108%; letter-spacing: -.025em; line-height: 1; }
+@media (max-width: 480px) { .facts-strip { gap: 0 12px; } .facts-strip dt { font-size: .8125rem; } }
 
 /* ---------- fade-in motion (content is visible unless .js is set and motion is allowed) ---------- */
 @keyframes fade-in { from { opacity: 0; } }
