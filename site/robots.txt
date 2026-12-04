@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://golchhashree.com/sitemap.xml
