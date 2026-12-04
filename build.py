@@ -224,7 +224,6 @@ def footer(dock=True):
           <li><a href="{{R}}products/">Products</a></li>
           <li><a href="{{R}}industries/">Industries</a></li>
           <li><a href="{{R}}about/">About</a></li>
-          <li><a href="{{R}}about/#careers">Careers</a></li>
           <li><a href="{{R}}contact/">Contact</a></li>
         </ul>
       </div>
@@ -581,12 +580,6 @@ def about():
     <div><h3>Reliability</h3><p>Our specialists aim to deliver the most dependable products and services across diverse industries.</p></div>
     <div><h3>Fellowship</h3><p>We develop business processes that help us build a strong and long-lasting enterprise.</p></div>
   </div>
-</div></section>
-<section id="careers" aria-labelledby="h-car"><div class="wrap split even">
-  <div><h2 id="h-car" class="h-sub">Careers</h2>
-  <p class="muted narrow">We do not list open roles at the moment. If you would like to work with us, email your CV and the role you are interested in.</p></div>
-  <div class="career-act"><a class="btn btn-ghost" href="mailto:info@golchhashree.com?subject=Career%20enquiry">Email your CV to info@golchhashree.com</a></div>
-  <!-- OWNER: no open roles were listed. Add roles here when hiring. The old career form was not connected to anything, so it was replaced with an email link. -->
 </div></section>
 {quote_band()}
 '''
