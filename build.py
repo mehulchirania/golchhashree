@@ -173,473 +173,349 @@ APPS = [
  ('film', 'PVC Film'), ('tpr', 'TPR Compound'),
 ]
 
-# ---------------- shared pieces ----------------
-def logo(cls='', white=False):
-    if white: return '<img src="{R}assets/logo-white.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187">'
-    return ('<picture><source media="(prefers-color-scheme: dark)" srcset="{R}assets/logo-white.png">'
-            '<img src="{R}assets/logo.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187"></picture>')
 
-NAV = [('products/', 'Products'), ('industries/', 'Industries'), ('about/', 'About'), ('contact/', 'Contact')]
+# ================= PAGE TEMPLATES (classic layout, refined) =================
+# Layout follows the original golchhashree.com: top info bar, logo + contact row,
+# dark nav with orange "Request a quote" tab, banner + breadcrumb, product sidebar,
+# two-tier navy footer. Cleaned up: working links, no dead social icons, no empty
+# Gallery/Career pages, consistent spacing, responsive, accessible, smooth motion.
+import re
+E = html.escape
+EMAIL_S = 'sales@golchhashree.com'; EMAIL_I = 'info@golchhashree.com'
+
+ICON = {
+ 'phone': '<path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14.5V18a1.5 1.5 0 0 1-1.6 1.5C10.7 19 5 13.3 4.5 6.6A1.5 1.5 0 0 1 5 4z"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.6 2.6 0 0 1 2 2"/>',
+ 'mail': '<path d="M3 9.5 12 4l9 5.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m3 9.5 9 6 9-6"/>',
+ 'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ 'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ 'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
+ 'chev': '<path d="m9 6 6 6-6 6"/>',
+ 'reliable': '<circle cx="12" cy="8" r="4.5"/><path d="M12 5.5v2.7l1.6 1"/><path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/>',
+ 'quality': '<circle cx="12" cy="9" r="5.5"/><path d="m9.6 9 1.7 1.7 3.2-3.3"/><path d="m8.5 13.8-1.5 7 5-2.5 5 2.5-1.5-7"/>',
+ 'reach': '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+}
+def ico(n, s=24, cls=''):
+    return f'<svg class="ico {cls}" viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
+
+NAV = [('', 'Home'), ('about/', 'About Us'), ('products/', 'Products'), ('contact/', 'Contact Us')]
+SIDEBAR = ['pvc-resin', 'dop', 'dbp', 'cpw', 'tin-stabilizer', 'epoxy-plasticizer', 'pvc-stabilizer', 'titanium-dioxide',
+           'calcium-carbonate', 'stearic-acid', 'pe-wax', 'impact-modifier', 'processing-aid', 'pe-masterbatches', 'pigments-colours']
+SHORT = {'dop': 'DOP', 'dbp': 'DBP', 'cpw': 'CPW', 'titanium-dioxide': 'Titanium Dioxide', 'pigments-colours': 'Pigments & Colours'}
+def pname(s): return SHORT.get(s, P[s][0])
+def phref(s): return f'{{R}}products/{s}/' if P[s][3] else f'{{R}}contact/?product={s}#form'
 
 def header(cur):
-    links = ''.join(f'<a href="{{R}}{h}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a>' for h, t in NAV)
-    mlinks = ''.join(f'<a href="{{R}}{h}">{t}</a>' for h, t in NAV)
-    return f"""<a class="skip" href="#main">Skip to content</a>
+    links = ''.join(f'<li><a href="{{R}}{h}"{" aria-current=\"page\"" if cur == h else ""}>{t}</a></li>' for h, t in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="{{R}}" aria-label="Golchhashree Polymers &amp; Chemicals, home">{logo()}</a>
-    <nav class="nav" aria-label="Main">{links}</nav>
-    <a class="hdr-tel" href="tel:{PHONE_T}" aria-label="Call {PHONE_D}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14.5V18a1.5 1.5 0 0 1-1.6 1.5C10.7 19 5 13.3 4.5 6.6A1.5 1.5 0 0 1 5 4z"/></svg><span class="num">{PHONE_D}</span></a>
-    <a class="btn btn-primary btn-sm hdr-quote" href="{{R}}contact/#quote">Request a quote</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
-  </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">{mlinks}<a class="mnav-tel" href="tel:{PHONE_T}">Call <span class="num">{PHONE_D}</span></a><a class="btn btn-primary" href="{{R}}contact/#quote">Request a quote</a></nav>
-</header>"""
+  <div class="topbar"><div class="container topbar-in">
+    <span class="topbar-note">Importers &amp; distributors of polymers and industrial chemicals, Kolkata</span>
+    <ul class="topbar-links">
+      <li><a href="mailto:{EMAIL_S}">{ico("mail", 14)}{EMAIL_S}</a></li>
+      <li><a href="mailto:{EMAIL_I}">{ico("mail", 14)}{EMAIL_I}</a></li>
+    </ul>
+  </div></div>
+  <div class="brandbar"><div class="container brandbar-in">
+    <a class="logo" href="{{R}}" aria-label="Golchhashree Polymers &amp; Chemicals, home"><img src="{{R}}assets/logo.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187"></a>
+    <ul class="hdr-info">
+      <li><span class="hdr-ico">{ico("phone", 30)}</span><span><strong>Call Us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+      <li><span class="hdr-ico">{ico("mail", 30)}</span><span><strong>Send Us Mail</strong><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
+    </ul>
+  </div></div>
+  <nav class="mainnav" aria-label="Main"><div class="container mainnav-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+    <ul class="nav-list" id="nav-list">{links}</ul>
+    <a class="quote-tab" href="{{R}}contact/#form"><span class="quote-ico">{ico("doc", 20)}</span><span><small>Need Estimate?</small><b>Request A Quote</b></span></a>
+  </div></nav>
+</header>'''
 
-def footer(dock=True):
-    d = '<div class="dock"><a class="btn btn-primary" href="{R}contact/#quote">Request a quote</a></div>' if dock else ''
-    return f"""<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        {logo(white=True)}
-        <p class="about">Importer and distributor of polymers and industrial chemicals. Kolkata, since 2008. Parent company: Golchha Polymers &amp; Chemicals.</p>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="tel:{PHONE_T}">{PHONE_D}</a></li>
-          <li><a href="mailto:sales@golchhashree.com">sales@golchhashree.com</a></li>
-          <li><a href="mailto:info@golchhashree.com">info@golchhashree.com</a></li>
-          <li>Office hours 10:00 to 18:00</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Office</h2>
-        <address>1, Old Court House Corner,<br>Room No. 11, 1st Floor,<br>Kolkata - 700001</address>
-      </div>
-      <div>
-        <h2>Site</h2>
-        <ul>
-          <li><a href="{{R}}products/">Products</a></li>
-          <li><a href="{{R}}industries/">Industries</a></li>
-          <li><a href="{{R}}about/">About</a></li>
-          <li><a href="{{R}}contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="legal">&copy; 2026 Golchhashree Polymers &amp; Chemicals. All rights reserved.</p>
-    <!-- OWNER: confirm copyright year, add GST/registration details if you want them shown, and add social links only once real profile URLs exist. Developer credit omitted; add back if desired. -->
-    <!-- OWNER: the floating WhatsApp bubble was removed to cut clutter. WhatsApp is still offered on the contact page and after the quote form; confirm the number is on WhatsApp before launch. -->
-  </div>
+def footer():
+    links = ''.join(f'<li><a href="{{R}}{h}">{ico("chev", 12)}{t}</a></li>' for h, t in NAV)
+    prods = ''.join(f'<li><a href="{phref(s)}">{ico("chev", 12)}{E(pname(s))}</a></li>' for s in FEATURED[:6])
+    return f'''<footer class="site-footer">
+  <div class="foot-top"><div class="container foot-top-in">
+    <a class="logo" href="{{R}}"><img src="{{R}}assets/logo-white.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187" loading="lazy"></a>
+    <ul class="foot-info">
+      <li>{ico("phone", 30)}<span><strong>Call Us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+      <li>{ico("mail", 30)}<span><strong>Send Us Mail</strong><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
+      <li>{ico("clock", 30)}<span><strong>Office Time</strong>10:00 am &ndash; 6:00 pm</span></li>
+    </ul>
+  </div></div>
+  <div class="foot-mid"><div class="container foot-grid">
+    <div><h2>About Us</h2><p>We&rsquo;re one of Eastern India&rsquo;s leading chemicals and polymers distributors. Golchhashree Polymers &amp; Chemicals is a respected name in chemical distribution and trading in Kolkata, founded in 2008.</p></div>
+    <div><h2>Useful Links</h2><ul class="foot-links">{links}</ul></div>
+    <div><h2>Products</h2><ul class="foot-links">{prods}</ul></div>
+    <div><h2>Office</h2><address>{ico("pin", 18)}<span>1, Old Court House Corner,<br>Room No. 11, 1st Floor,<br>Kolkata &ndash; 700001</span></address></div>
+  </div></div>
+  <div class="foot-bottom"><div class="container foot-bottom-in"><span>&copy; 2026 Golchhashree Polymers &amp; Chemicals. All rights reserved.</span><a href="#main" class="totop">Back to top &uarr;</a></div></div>
 </footer>
-{d}
-<script src="{{R}}assets/main.js" defer></script>"""
+<script src="{{R}}assets/main.js" defer></script>'''
 
-def quote_form(compact=False, product=None, band=True):
-    prods = json.dumps([[s, v[0]] for s, v in P.items()], ensure_ascii=False)
-    inds = json.dumps([i[1] for i in INDUSTRIES], ensure_ascii=False)
-    esc = lambda j: html.escape(j, quote=True)
-    return f'''<div class="form wz" id="quote" data-products="{esc(prods)}" data-industries="{esc(inds)}" data-phone="{PHONE_D}" data-phone-t="{PHONE_T}" data-wa="{WA}">
-  <div class="wz-basic">
-    <h2 class="wz-basic-h">Send your requirement</h2>
-    <form action="mailto:sales@golchhashree.com?subject=Quote%20request%20from%20the%20website" method="post" enctype="text/plain">
-      <div class="field"><label for="b-need">Products and monthly quantity <span class="req" aria-hidden="true">*</span></label><textarea id="b-need" name="Products and quantity" rows="3" required></textarea></div>
-      <div class="field"><label for="b-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="b-name" name="Name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="b-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="b-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-      <button class="btn btn-primary" type="submit">Prepare quote email</button>
-    </form>
-    <p class="fine">Or call <a class="num" href="tel:{PHONE_T}">{PHONE_D}</a> or <a href="https://wa.me/{WA}?text=Hello%2C%20I%20would%20like%20a%20quote." rel="noopener">message us on WhatsApp</a>.</p>
-  </div>
-</div>'''
-
-def quote_band(product=None, h='Need a quote?'):
-    href = '{R}contact/' + (f'?product={product}' if product else '') + '#quote'
-    return f"""<section class="cta-sec" id="quote-band" aria-labelledby="qb-h">
-  <div class="wrap">
-    <div class="cta-card">
-      <div>
-        <h2 id="qb-h">{h}</h2>
-        <p>Tell us the product, quantity and city. We reply with availability and rates.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href="{href}">Request a quote</a>
-        <a class="cta-tel" href="tel:{PHONE_T}">Or call {PHONE_D}</a>
-      </div>
-    </div>
-  </div>
-</section>"""
+def banner(title, trail, bg='banner-page.webp'):
+    crumbs = '<li><a href="{R}">Home</a></li>' + ''.join(
+        (f'<li><a href="{h}">{E(t)}</a></li>' if h else f'<li aria-current="page">{E(t)}</li>') for t, h in trail)
+    return f'''<section class="banner" style="background-image:url('{{R}}assets/{bg}')"><div class="container">
+  <h1>{E(title)}</h1>
+  <nav aria-label="Breadcrumb"><ol class="crumbs">{crumbs}</ol></nav>
+</div></section>'''
 
 ORG = {
- "@type": ["LocalBusiness", "Organization"],
- "@id": SITE + "/#org",
- "name": "Golchhashree Polymers & Chemicals",
- "alternateName": "GPCL",
- "url": SITE + "/",
- "logo": SITE + "/assets/logo.png",
- "image": SITE + "/assets/og.jpg",
+ "@type": ["LocalBusiness", "Organization"], "@id": SITE + "/#org", "name": "Golchhashree Polymers & Chemicals", "alternateName": "GPCL",
+ "url": SITE + "/", "logo": SITE + "/assets/logo.png", "image": SITE + "/assets/og.jpg",
  "description": "Importer, marketer and distributor of PVC resin, stabilizers, plasticizers, fillers, masterbatches and other polymers and industrial chemicals in Kolkata, India.",
- "telephone": PHONE_T,
- "email": "sales@golchhashree.com",
- "foundingDate": "2008",
- "parentOrganization": {"@type": "Organization", "name": "Golchha Polymers & Chemicals"},
+ "telephone": PHONE_T, "email": EMAIL_S, "foundingDate": "2008",
  "address": {"@type": "PostalAddress", "streetAddress": "1, Old Court House Corner, Room No. 11, 1st Floor", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700001", "addressCountry": "IN"},
- "geo": {"@type": "GeoCoordinates", "latitude": 22.570181, "longitude": 88.349661},
- "areaServed": ["Eastern India", "India"],
- "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_T, "email": "sales@golchhashree.com", "availableLanguage": ["English", "Hindi", "Bengali"]}]
-}
-# OWNER: opening days not stated on old site (only 10:00-18:00), so openingHoursSpecification is omitted. Languages assumed, confirm.
+ "areaServed": ["Eastern India", "India"]}
 
-def page(path, title, desc, body, cur='', jsonld=None, og_type='website', extra_head=''):
+def page(path, title, desc, body, cur='', jsonld=None):
     depth = path.count('/')
-    R = '../' * depth if depth else './'
-    if depth == 0: R = ''
+    R = '../' * depth
     url = SITE + '/' + path
-    graph = [ORG] + (jsonld or [])
-    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + (jsonld or [])}, ensure_ascii=False)
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#2018a0">
-<meta property="og:type" content="{og_type}">
+<meta name="theme-color" content="#1a1d3b">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Golchhashree Polymers &amp; Chemicals">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{R}}assets/favicon.png" type="image/png">
-<link rel="preload" href="{{R}}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{R}}assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
-{extra_head}<script type="application/ld+json">
-{ld}
-</script>
+<script type="application/ld+json">{ld}</script>
 </head>
 <body>
 {header(cur)}
 <main id="main">
 {body}
 </main>
-{footer(dock=cur != 'contact/')}
+{footer()}
 </body>
 </html>
 '''
     doc = doc.replace('{R}', R)
-    out = os.path.join(ROOT, *path.split('/')) if path else ROOT
-    if path.endswith('.html'):
-        fn = out
-    else:
-        fn = os.path.join(out, 'index.html')
+    fn = os.path.join(ROOT, *path.split('/'), 'index.html') if not path.endswith('.html') else os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(fn), exist_ok=True)
     open(fn, 'w', encoding='utf-8', newline='\n').write(doc)
 
-def pcard(slug, big=False, depth_prefix='{R}'):
-    name, short, grp, has = P[slug]
-    f = f'tile-{slug}.webp'
-    if has:
-        href = f'{depth_prefix}products/{slug}/'; go = 'View details'; cls = 'pcard'
-    else:
-        href = f'{depth_prefix}contact/?product={slug}#quote'; go = 'Enquire for specs'; cls = 'pcard stub'
-    desc = short if has else 'Available on enquiry.'
-    return f"""<a class="{cls}" href="{href}">
-  <div class="ph">{img(f, name + ' product sample')}</div>
-  <div class="pb"><h3>{html.escape(name)}</h3><p>{html.escape(desc)}</p><span class="go">{go}</span></div>
-</a>"""
+def tile(s):
+    return f'''<a class="ptile reveal" href="{phref(s)}"><span class="ptile-img">{img(f"tile-{s}.webp", P[s][0])}</span><span class="ptile-name">{E(P[s][0])}</span></a>'''
 
-def ind_icon(f, name, cls=''):
-    if f:
-        return img(f'ind-{f}.png', '', lazy=True).replace('alt=""', 'alt="" aria-hidden="true"') if False else img(f'ind-{f}.png', '')
-    return ('<span class="ind-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.8 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.2 5.5-10z"/></svg></span>'
-            '<!-- OWNER: icon file for Paint & Ink was missing on the old site; a neutral drop is used until you supply one -->')
+def cta_strip():
+    return f'''<section class="cta-strip" style="background-image:url('{{R}}assets/cta-bg.webp')"><div class="container cta-strip-in">
+  <h2>Provide You The Highest Quality Work</h2>
+  <a class="btn" href="tel:{PHONE_T}">{ico("phone", 18)} {PHONE_D}</a>
+</div></section>'''
 
 # ---------------- HOME ----------------
+SLIDES = [
+ ('a', 'The task of industry is continuously, year on year, to make more and better things, using less of the world&rsquo;s resources.'),
+ ('b', 'Without chemistry&rsquo;s contributions, the world would lack colour; we would live in Stone Age conditions, without the many devices that ease our lives and entertain us.'),
+ ('c', 'Polymers and industrial chemicals, imported and distributed across Eastern India since 2008.'),
+]
+TESTI = [
+ ('Vamsi Krishna', 'Golchhashree Polymers &amp; Chemicals supplied good quality chemicals on time, which helped to meet my project timelines. They responded promptly and quickly.'),
+ ('D. B. Ramachary', 'Happy to mention that Golchhashree Polymers &amp; Chemical products helped my research a lot at the Catalysis laboratory. We order many chemicals where we use them in our new reactions development.'),
+ ('Mr. Sukalyan Bhadra', 'I have been using Golchhashree products for the last 3 years. I like Golchhashree, not only because they sell compounds in excellent purity and numerous customized compounds/intermediates, but they are accessible.'),
+]
 def home():
-    cards = ''.join(pcard(s) for s in FEATURED)
-    inds = ''.join(f'<li><a href="{{R}}industries/#{f or "paint-ink"}">{ind_icon(f, n)}<span>{html.escape(n)}</span></a></li>' for f, n, _ in INDUSTRIES)
-    body = f"""
-<section class="hero">
-  <div class="wrap">
-    <div class="stage">
-      <div class="hero-copy">
-        <h1>PVC resin and polymer chemicals for Eastern India</h1>
-        <p class="lead">Imported PVC resin, stabilizers, plasticizers and masterbatches, supplied from Kolkata since 2008.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="{{R}}contact/#quote">Request a quote</a>
-          <a class="link-arrow" href="{{R}}products/">Browse products</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        {img('hero-pvc-resin.webp', 'White PVC resin powder pouring into a shallow blue dish', lazy=False, extra='fetchpriority="high"')}
-      </div>
-      <a class="tag" href="{{R}}products/pvc-resin/" aria-label="PVC resin, imported suspension grades K-57 and K-67"><small>Imported suspension PVC resin</small><b><span>K-57</span><span>K-67</span></b></a>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="h-prod">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-prod">Products</h2><p>Our main lines for PVC and polymer processors.</p></div>
-    <div class="prod-grid lead-first">{cards}</div>
-    <p class="more"><a class="link-arrow" href="{{R}}products/">View all 15 products</a></p>
-  </div>
-</section>
-
-<section class="tinted" aria-labelledby="h-ind">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-ind">Industries we serve</h2></div>
-    <ul class="chips-row">{inds}</ul>
-  </div>
-</section>
-
-<section class="about-sec" aria-labelledby="h-about">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="h-about">About us</h2><p>Imported PVC resin, stabilizers, plasticizers and masterbatches, supplied from Kolkata since 2008.</p></div>
-    <dl class="facts-strip">
-      <div><dt>Founded in Kolkata</dt><dd class="num">2008</dd></div>
-      <div><dt>Product lines</dt><dd class="num">15</dd></div>
-      <div><dt>Industries served</dt><dd class="num">15</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section aria-labelledby="h-why">
-  <div class="wrap why">
-    <div><h2 id="h-why">Why manufacturers buy from us</h2></div>
-    <div class="why-list">
-      <div><h3>Reliable supply</h3><p>A dependable link in your supply chain.</p></div>
-      <div><h3>Consistent quality</h3><p>Quality products and service that earn your confidence.</p></div>
-      <div><h3>Fair prices, current information</h3><p>Competitive rates, value-addition services and up-to-date market information.</p></div>
-    </div>
-  </div>
-</section>
-<!-- OWNER: Testimonials from the old site were removed (they described lab research, not PVC supply, and used a stock avatar). Send 2-3 genuine customer quotes with name, role and company to add them back. -->
-{quote_band()}
-"""
-    page('', 'Golchhashree Polymers & Chemicals | PVC resin and polymer chemicals, Kolkata',
-         'Kolkata importer and distributor of PVC resin, stabilizers, CPW, stearic acid, calcium carbonate, masterbatches and DBP for manufacturers across Eastern India. Request a quote.',
-         body, cur='')
-
-# ---------------- PRODUCTS INDEX ----------------
-def products_index():
-    docs = [s for s, v in P.items() if v[3]]
-    enq = [s for s, v in P.items() if not v[3]]
-    cards = ''.join(pcard(s) for s in docs)
-    rows = ''.join(f'<tr><th scope="row">{html.escape(P[s][0])}</th><td>{html.escape(P[s][2])}</td><td><a class="link-arrow" href="{{R}}contact/?product={s}#quote">Enquire</a></td></tr>' for s in enq)
+    slides = ''.join(f'''<div class="slide{" is-active" if i == 0 else ""}" aria-roledescription="slide" aria-label="{i+1} of {len(SLIDES)}"{"" if i == 0 else " aria-hidden=\"true\""}>
+      <img src="{{R}}assets/slide-{k}.webp" alt="" width="1920" height="850"{"" if i == 0 else " loading=\"lazy\""} {'fetchpriority="high"' if i == 0 else ''}>
+      <div class="slide-cap"><p>{t}</p></div></div>''' for i, (k, t) in enumerate(SLIDES))
+    dots = ''.join(f'<button type="button" aria-label="Show slide {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(SLIDES)))
+    feats = [('reliable', 'Reliability', 'Develop a reliable link in supply chain management.'),
+             ('quality', 'Best Quality', 'Win the confidence of customers by supplying quality products and services.'),
+             ('reach', 'Feasibility', 'Cater to every customer, every time, anywhere and everywhere.')]
+    feat = ''.join(f'<li class="reveal">{ico(i, 44)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in feats)
+    tiles = ''.join(tile(s) for s in FEATURED)
+    more = '<a class="ptile ptile-more reveal" href="{R}products/"><span>Click to see more products <b>&rarr;</b></span></a>'
+    testi = ''.join(f'''<figure class="testi reveal"><blockquote><p>{q}</p></blockquote><figcaption><span class="avatar" aria-hidden="true">{n.replace("Mr. ", "")[0]}</span>{n}</figcaption></figure>''' for n, q in TESTI)
     body = f'''
-<div class="wrap page-title">
-  <div class="crumbs"><ol><li><a href="{{R}}">Home</a></li><li aria-current="page">Products</li></ol></div>
-  <h1>Products</h1>
-  <p class="lead">Fifteen product lines for PVC and polymer processors. Eight have full details. For the rest, ask and we send specs and rates.</p>
-</div>
-<section class="flush" aria-labelledby="h-doc"><div class="wrap">
-  <h2 id="h-doc" class="h-sub">Products with full details</h2>
-  <div class="prod-grid">{cards}</div>
-</div></section>
-<section class="flush" aria-labelledby="h-enq"><div class="wrap">
-  <h2 id="h-enq" class="h-sub">Also available on enquiry</h2>
-  <p class="muted narrow enq-lead">No datasheet online yet. Ask and we send specifications and rates.</p>
-  <div class="enq-wrap"><table class="enq"><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody>{rows}</tbody></table></div>
-<!-- OWNER: confirm DOP, Epoxy Plasticizer, Titanium Dioxide, P.E. Wax, Impact Modifier, Processing Aid and Pigments & Colours are actively stocked. They have no copy yet, so the table shows category only. Replace "Category" with a one-line verified use for each, and add grades, packing and datasheets when available. -->
-</div></section>
-{quote_band(h='Not sure which grade you need?')}
-'''
-    lds = [{"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Products", "item": SITE + "/products/"}]}]
-    page('products/', 'Products | PVC resin, stabilizers, plasticizers, masterbatches | Golchhashree',
-         'Browse 15 polymer and chemical product lines from Golchhashree, Kolkata: PVC resin, lead and tin stabilizers, CPW, DBP, DOP, stearic acid, calcium carbonate and masterbatches.',
-         body, cur='products/', jsonld=lds)
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="slides">{slides}</div>
+  <button class="hero-arrow prev" type="button" aria-label="Previous slide">{ico("chev", 22)}</button>
+  <button class="hero-arrow next" type="button" aria-label="Next slide">{ico("chev", 22)}</button>
+  <div class="hero-dots">{dots}</div>
+</section>
 
-# ---------------- PRODUCT DETAIL ----------------
-def product_page(slug):
-    d = DETAIL[slug]; name = P[slug][0]
-    hf = f'hero-{slug}.webp'
-    hero = img(hf, f'{name} product photograph', cls='pd-hero', lazy=False)
-    grades = ('<div class="grades" aria-label="Grades">' + ''.join(f'<span class="num">{g}</span>' for g in d['grades']) + '</div>') if d['grades'] else ''
-    over = ''.join(f'<p>{html.escape(t)}</p>' for t in d['over'])
-    rows_, gap, keys = SPEC[slug]
-    ds = f'{{R}}contact/?product={slug}&amp;type=datasheet#quote'
-    trs = ''.join(f'<tr><th scope="row">{html.escape(k)}</th><td>{num(v)}</td></tr>' for k, v in rows_)
-    trs += f'<tr class="gap"><th scope="row">Further specifications</th><td>Specs on request. <a href="{ds}">Request datasheet</a><!-- OWNER: add {html.escape(gap)}. Replace this row with real values. --></td></tr>'
-    sections = f'<section><h2>Overview</h2>{over}</section>'
-    sections += f'<section><h2>Specifications</h2><div class="spec-wrap"><table class="spec-table"><thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody>{trs}</tbody></table></div></section>'
-    if d['apps']:
-        sections += f'<section><h2>{html.escape(d["app_title"])}</h2><ul class="app-list">' + ''.join(f'<li>{num(x)}</li>' for x in d['apps']) + '</ul></section>'
-    sections += '''<section><h2>What to include in your enquiry</h2>
-<p>We quote faster when we know the details below. Datasheets and packing information are available on request.</p>
-<ul class="need"><li>Grade or specification you use today</li><li>Quantity and how often you buy</li><li>Delivery city</li><li>The product you make with it</li></ul></section>'''
-    rel = ''.join(pcard(s) for s in d['related'])
-    lookup = dict(rows_)
-    facts = ''.join(f'<div><dt>{html.escape(k)}</dt><dd>{num(lookup[k])}</dd></div>' for k in keys)
-    body = f'''
-<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{R}}">Home</a></li><li><a href="{{R}}products/">Products</a></li><li aria-current="page">{html.escape(name)}</li></ol></nav>
-  <div class="pd-head">
-    <div class="pd-intro"><h1>{html.escape(name)}</h1><p class="lead">{html.escape(d['lead'])}</p>{grades}<div class="pd-quick"><a class="btn btn-primary btn-sm" href="{{R}}contact/?product={slug}#quote">Request a quote</a><a class="link-arrow" href="{ds}">Request datasheet</a></div></div>
-    <div class="pd-fig">{hero}</div>
-  </div>
-  <div class="pd-grid">
-    <div class="pd-main">{sections}
-      <section><h2>Related products</h2><div class="related">{rel}</div></section>
-    </div>
-    <aside class="aside" aria-label="Quote and datasheet">
-      <div class="card">
-        <h2>{html.escape(name)}</h2>
-        <dl class="facts">{facts}</dl>
-        <a class="btn btn-primary" href="{{R}}contact/?product={slug}#quote">Request a quote</a>
-        <a class="btn btn-ghost" href="{ds}">Request datasheet</a>
-        <p class="mini">Or call <a class="num" href="tel:{PHONE_T}">{PHONE_D}</a></p>
-      </div>
-    </aside>
-  </div>
-</div>
-<!-- {d['owner']} -->
-'''
-    lds = [
-      {"@type": "Product", "name": name, "description": d['desc'], "image": SITE + "/assets/" + hf, "category": P[slug][2],
-       "brand": {"@id": SITE + "/#org"}, "url": SITE + f"/products/{slug}/"},
-      {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Products", "item": SITE + "/products/"},
-        {"@type": "ListItem", "position": 3, "name": name, "item": SITE + f"/products/{slug}/"}]}]
-    page(f'products/{slug}/', d['title'] + ' | Golchhashree', d['desc'], body, cur='products/', jsonld=lds)
+<section class="section about-intro"><div class="container narrow center reveal">
+  <span class="eyebrow">Who we are</span>
+  <h2 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h2>
+  <p>GPCL is engaged in the import and distribution of polymers and industrial chemicals. We have been at the forefront of a constantly evolving polymer market. We believe in developing long-standing relationships with customers and providing excellent service for all their needs. We started with a vision of being one of Eastern India&rsquo;s leading specialists in providing polymer and chemical raw materials to this ever-growing industry.</p>
+  <a class="btn" href="{{R}}about/">Read More</a>
+</div></section>
 
-# ---------------- INDUSTRIES ----------------
-def industries():
-    items = ''.join(f'<li class="ind-item" id="{(f or "paint-ink")}">{ind_icon(f, n)}<div><h3>{html.escape(n)}</h3><p>{html.escape(s)}</p></div></li>' for f, n, s in INDUSTRIES)
-    apps = ''
-    for f, n in APPS:
-        if f: apps += f'<div class="acard">{img(f"app-{f}.webp", n)}<h3>{html.escape(n)}</h3></div>'
-        else: apps += f'<div class="acard txt"><div class="tx" aria-hidden="true">CPVC</div><h3>{html.escape(n)}</h3></div><!-- OWNER: the CPVC image was broken on the old site, supply a photo to replace this typographic card -->'
-    body = f'''
-<div class="wrap page-title">
-  <div class="crumbs"><ol><li><a href="{{R}}">Home</a></li><li aria-current="page">Industries</li></ol></div>
-  <h1>Industries and applications</h1>
-  <p class="lead">Polymers and chemicals that go into pipes, cables, footwear, films, packaging and more.</p>
-</div>
-<section class="flush" aria-labelledby="h-i"><div class="wrap">
-  <h2 id="h-i" class="h-sub">Industries served</h2>
-  <ul class="ind-list">{items}</ul>
+<section class="section distributors"><div class="container center">
+  <h2 class="h-sec reveal">We Are Distributors Of</h2>
+  <ul class="dist-logos">
+    <li class="reveal">{img("dist-1.webp", "KeviChem")}</li>
+    <li class="reveal">{img("dist-2.webp", "Shital")}</li>
+    <li class="reveal">{img("dist-3.webp", "Goldstab")}</li>
+  </ul>
 </div></section>
-<section class="flush" aria-labelledby="h-a"><div class="wrap">
-  <h2 id="h-a" class="h-sub">PVC and polyolefin applications</h2>
-  <div class="app-grid">{apps}</div>
+
+<section class="engaged" style="background-image:url('{{R}}assets/engaged-bg.webp')"><div class="container engaged-in">
+  <div class="engaged-panel">
+    <h2 class="reveal">We Are Engaged In The Import, Marketing &amp; Distribution Of Industrial Chemicals And Polymers.</h2>
+    <ul class="engaged-feats">{feat}</ul>
+  </div>
 </div></section>
-{quote_band(h='Tell us what you make')}
+
+<section class="section"><div class="container">
+  <div class="center reveal"><h2 class="h-sec">What We Provide</h2><p class="sub">We are engaged in the import, marketing and distribution of industrial chemicals and polymers.</p></div>
+  <div class="ptiles">{tiles}{more}</div>
+</div></section>
+
+<section class="section testimonials"><div class="container">
+  <div class="center reveal"><span class="eyebrow">Testimonials</span><h2 class="h-sec light">What <em>Clients</em> Say</h2><p class="sub">We are able to guarantee a very high level of satisfaction for our clients.</p></div>
+  <div class="testi-grid">{testi}</div>
+</div></section>
+{cta_strip()}
 '''
-    lds = [{"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Industries", "item": SITE + "/industries/"}]}]
-    page('industries/', 'Industries and applications | Golchhashree Polymers & Chemicals',
-         'Polymers and chemicals for 15 industries: agriculture, automotive, building, cables, packaging, healthcare, telecom and more. PVC pipe, cable, footwear, film and masterbatch applications.',
-         body, cur='industries/', jsonld=lds)
+    page('', 'Golchhashree Polymers & Chemicals | PVC resin, stabilizers & plasticizers, Kolkata',
+         'Importers and distributors of PVC resin, PVC and tin stabilizers, CPW, DOP, DBP, stearic acid, calcium carbonate and masterbatches in Kolkata, Eastern India.', body, cur='')
 
 # ---------------- ABOUT ----------------
 def about():
-    body = f'''
-<div class="wrap page-title">
-  <div class="crumbs"><ol><li><a href="{{R}}">Home</a></li><li aria-current="page">About</li></ol></div>
-  <h1>About Golchhashree Polymers &amp; Chemicals</h1>
-  <p class="lead">One of Eastern India's leading chemicals and polymers distributors, based in Kolkata.</p>
+    vals = [('quality', 'Quality Services', 'We are committed to ensuring that our products and services conform to quality standards, delivering quality and efficiency.'),
+            ('realiability', 'Reliability', 'Our skilful specialists assure the most dependable products and services across diverse industries.'),
+            ('fellowship', 'Fellowship', 'We intend to develop business processes which help us create a strong and long-lasting business enterprise.')]
+    vh = ''.join(f'<div class="card value reveal"><img src="{{R}}assets/value-{f}.png" alt="" width="64" height="64" loading="lazy"><h3>{t}</h3><p>{d}</p></div>' for f, t, d in vals)
+    inds = ''.join(f'<li class="reveal">{img(f"ind-{f}.png", "") if f else "<span class=ind-ph></span>"}<h3>{E(n)}</h3><p>{E(d)}</p></li>' for f, n, d in INDUSTRIES)
+    body = banner('About Us', [('About Us', None)]) + f'''
+<section class="section"><div class="container about-grid">
+  <div class="reveal">
+    <h2 class="h-sec left">About Us</h2>
+    <p>We&rsquo;re one of Eastern India&rsquo;s leading chemicals and polymers distributors. Golchhashree Polymers &amp; Chemicals is a one-stop source for all your PVC needs. Our parent company, Golchha Polymers &amp; Chemicals, has been in this business for more than a decade.</p>
+    <p>Our biggest asset is our team of dedicated and qualified professionals, committed to excellence and continuous improvement. Our management brings years of experience and a commitment to the philosophy that we all report to our customer, whose needs and direction will lead us to continued success.</p>
+    <p>Our company is poised for further growth and expansion as we increase our client base locally as well as nationally.</p>
+  </div>
+  <div class="about-img reveal">{img("about-flask.webp", "Laboratory flask")}</div>
 </div>
-<section class="flush"><div class="wrap split">
-  <div class="prose">
-    <p>Golchhashree Polymers &amp; Chemicals is a chemical distribution and trading company in Kolkata, founded in 2008. It is a one-stop source for PVC needs. Our parent company, Golchha Polymers &amp; Chemicals, has been in this business for more than a decade.</p>
-    <p>We are engaged in the import, marketing and distribution of industrial chemicals and polymers, and we have been at the forefront of a constantly evolving polymer market.</p>
-    <p>Our biggest assets are a team of dedicated and qualified professionals committed to excellence and continuous improvement. Our management offers years of experience and holds to one philosophy: we all report to our customer, whose needs and direction lead us to continued success.</p>
-    <p>The company is poised for further growth and expansion as we increase our client base locally and nationally.</p>
-    <!-- OWNER: home page said "domestic and international markets", about page said "locally and nationally". Confirm which is current. Add team, warehouse and office photos when available (gallery was empty, so it was dropped). -->
-  </div>
-  <div class="card">
-    <h2>At a glance</h2>
-    <dl class="contact-list">
-      <div><dt>Founded</dt><dd>2008, Kolkata</dd></div>
-      <div><dt>Parent company</dt><dd>Golchha Polymers &amp; Chemicals</dd></div>
-      <div><dt>Business</dt><dd>Import, marketing and distribution of polymers and industrial chemicals</dd></div>
-      <div><dt>Office</dt><dd>{ADDR}</dd></div>
-    </dl>
-  </div>
+<div class="container two-cards">
+  <div class="card reveal"><h3>Our Vision</h3><p>We strive to constantly innovate, taking the vision of our forefathers further each day, creating great business value for our customers and lasting relationships with high quality services.</p></div>
+  <div class="card reveal"><h3>Our Mission</h3><ul class="ticks"><li>Grow continuously by 20&ndash;25% year on year, irrespective of market conditions.</li><li>Enhance customer experience with competitive prices, value-added services and up-to-date market information.</li><li>Build a diverse and creative team that has a positive impact on social communities.</li></ul></div>
 </div></section>
-<section class="tinted" aria-labelledby="h-vm"><div class="wrap">
-  <div class="duo">
-    <div><h2 id="h-vm">Vision</h2><p>To keep innovating, taking the vision of our forefathers further each day, creating great business value for our customers and lasting relationships through high quality services.</p></div>
-    <div><h2>Mission</h2><p>Grow 20% to 25% year on year irrespective of market conditions. Enhance customer experience with competitive prices, value-addition services and up-to-date market information. Build a diverse and creative team to have a positive impact on social communities.</p></div>
-  </div>
+
+<section class="section tint"><div class="container">
+  <h2 class="h-sec center reveal">Core Values</h2>
+  <div class="values">{vh}</div>
 </div></section>
-<section aria-labelledby="h-cv"><div class="wrap">
-  <div class="sec-head"><h2 id="h-cv">Core values</h2></div>
-  <div class="values">
-    <div><h3>Quality services</h3><p>We are committed to making sure our products and services conform to quality standards, to deliver quality and efficiency.</p></div>
-    <div><h3>Reliability</h3><p>Our specialists aim to deliver the most dependable products and services across diverse industries.</p></div>
-    <div><h3>Fellowship</h3><p>We develop business processes that help us build a strong and long-lasting enterprise.</p></div>
-  </div>
+
+<section class="section" id="industries"><div class="container">
+  <div class="center reveal"><span class="eyebrow">Industries</span><h2 class="h-sec">Industries We Serve</h2></div>
+  <ul class="inds">{inds}</ul>
 </div></section>
-{quote_band()}
+{cta_strip()}
 '''
-    lds = [{"@type": "AboutPage", "name": "About Golchhashree Polymers & Chemicals", "url": SITE + "/about/"}]
-    page('about/', 'About us | Golchhashree Polymers & Chemicals, Kolkata',
-         'Kolkata chemicals and polymers distributor founded in 2008. Parent company Golchha Polymers & Chemicals. Our vision, mission and core values.',
-         body, cur='about/', jsonld=lds)
+    page('about/', 'About Us | Golchhashree Polymers & Chemicals', 'Golchhashree Polymers & Chemicals, Kolkata: one of Eastern India’s leading polymer and chemical distributors since 2008. Vision, mission, core values and industries served.', body, cur='about/')
+
+# ---------------- PRODUCTS ----------------
+def products_index():
+    order = ['pvc-resin', 'pvc-stabilizer', 'cpw', 'tin-stabilizer', 'stearic-acid', 'calcium-carbonate', 'pe-masterbatches', 'dbp',
+             'dop', 'pigments-colours', 'pe-wax', 'titanium-dioxide', 'processing-aid', 'impact-modifier', 'epoxy-plasticizer']
+    tiles = ''.join(tile(s) for s in order)
+    apps = ''.join(f'<li class="app reveal">{img(f"app-{f}.webp", n) if f else "<span class=app-ph></span>"}<span>{E(n)}</span></li>' for f, n in APPS)
+    body = banner('Products', [('Products', None)], 'banner-products.webp') + f'''
+<section class="section"><div class="container">
+  <div class="center reveal"><span class="eyebrow">What we provide</span><h2 class="h-sec">Our Products</h2><p class="sub">Imported and distributed from Kolkata. Select a product for details, or ask us for a quote.</p></div>
+  <div class="ptiles">{tiles}</div>
+</div></section>
+<section class="section tint"><div class="container">
+  <div class="center reveal"><h2 class="h-sec">Applications</h2></div>
+  <ul class="apps">{apps}</ul>
+</div></section>
+{cta_strip()}
+'''
+    page('products/', 'Products | Golchhashree Polymers & Chemicals', 'PVC resin, lead and tin stabilizers, CPW, DOP, DBP, epoxy plasticizer, stearic acid, calcium carbonate, titanium dioxide, P.E. wax, masterbatches and pigments.', body, cur='products/')
+
+def product_page(slug):
+    d = DETAIL[slug]; name = P[slug][0]
+    over = ''.join(f'<p>{E(t)}</p>' for t in d['over'])
+    rows_ = SPEC[slug][0]
+    trs = ''.join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in rows_)
+    grades = (' <span class="grades">' + ''.join(f'<span>{g}</span>' for g in d['grades']) + '</span>') if d['grades'] else ''
+    apps = (f'<h3>{E(d["app_title"])}</h3><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in d['apps']) + '</ul>') if d['apps'] else ''
+    side = ''.join(f'<li><a href="{phref(s)}"{" aria-current=\"page\"" if s == slug else ""}>{E(pname(s))}{ico("chev", 14)}</a></li>' for s in SIDEBAR)
+    body = banner(name, [('Products', '{R}products/'), (pname(slug), None)], 'banner-products.webp') + f'''
+<section class="section"><div class="container pd-grid">
+  <article class="pd-main">
+    <div class="pd-img reveal">{img(f"hero-{slug}.webp", name, lazy=False)}</div>
+    <h2 class="h-sec left">{E(name)}{grades}</h2>
+    <p class="lead">{E(d['lead'])}</p>
+    {over}
+    {apps}
+    <h3>Specifications</h3>
+    <div class="spec-wrap"><table class="spec"><tbody>{trs}<tr><th scope="row">Datasheet</th><td>Available on request. <a href="{{R}}contact/?product={slug}#form">Ask for it</a></td></tr></tbody></table></div>
+  </article>
+  <aside class="pd-side">
+    <nav class="side-list" aria-label="All products"><h2>All Products</h2><ul>{side}</ul></nav>
+    <div class="side-quote"><h2>Need a quote for {E(pname(slug))}?</h2><p>Tell us the grade, quantity and delivery city.</p><a class="btn" href="{{R}}contact/?product={slug}#form">Request A Quote</a><a class="side-tel" href="tel:{PHONE_T}">{ico("phone", 18)} {PHONE_D}</a></div>
+  </aside>
+</div></section>
+<!-- {d['owner']} -->
+'''
+    lds = [{"@type": "Product", "name": name, "description": d['desc'], "image": SITE + f"/assets/hero-{slug}.webp", "brand": {"@id": SITE + "/#org"}, "url": SITE + f"/products/{slug}/"}]
+    page(f'products/{slug}/', d['title'] + ' | Golchhashree', d['desc'], body, cur='products/', jsonld=lds)
 
 # ---------------- CONTACT ----------------
 def contact():
-    body = f'''
-<div class="wrap page-title">
-  <div class="crumbs"><ol><li><a href="{{R}}">Home</a></li><li aria-current="page">Contact</li></ol></div>
-  <h1>Request a quote</h1>
-  <p class="lead">Answer a few quick questions, tap to choose. We reply with availability and rates.</p>
-</div>
-<section class="flush"><div class="wrap split">
-  <div>{quote_form(compact=False)}</div>
-  <div>
-    <div class="card office-card">
-      <h2>Office and contact</h2>
-      <dl class="contact-list">
-        <div><dt>Address</dt><dd><address>1, Old Court House Corner,<br>Room No. 11, 1st Floor,<br>Kolkata - 700001</address><span class="loc">Near BBD Bagh, central Kolkata</span></dd></div>
-        <div><dt>Hours</dt><dd><span class="num">10:00 to 18:00</span></dd></div>
-        <div><dt>Phone</dt><dd><a class="num" href="tel:{PHONE_T}">{PHONE_D}</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{WA}?text=Hello%2C%20I%20would%20like%20a%20quote." rel="noopener">Message us</a></dd></div>
-        <div><dt>Quotes</dt><dd><a href="mailto:sales@golchhashree.com">sales@golchhashree.com</a></dd></div>
-        <div><dt>General</dt><dd><a href="mailto:info@golchhashree.com">info@golchhashree.com</a></dd></div>
-      </dl>
-      <div class="btn-row office-act">
-        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.570181,88.349661" rel="noopener">Get directions</a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=22.570181,88.349661" rel="noopener">Open in Google Maps</a>
+    opts = ''.join(f'<option value="{s}">{E(P[s][0])}</option>' for s in SIDEBAR)
+    body = banner('Contact Us', [('Contact Us', None)]) + f'''
+<section class="section"><div class="container">
+  <div class="reveal"><h2 class="h-sec left">Drop Us A Message</h2><p class="sub left">We&rsquo;re happy to discuss your requirement and answer any question.</p></div>
+  <div class="contact-grid">
+    <form class="cform reveal" id="form" action="mailto:{EMAIL_S}" method="post" enctype="text/plain" novalidate>
+      <div class="row2">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
       </div>
-      <!-- OWNER: working days are not stated anywhere (e.g. Mon-Sat?). WhatsApp availability must be confirmed before this link goes live. Map pin uses the coordinates already in the structured data; confirm they point to the office door. -->
-    </div>
+      <div class="row2">
+        <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-product">Product</label><select id="f-product" name="product"><option value="">General enquiry</option>{opts}</select></div>
+      </div>
+      <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="6" placeholder="Grade, monthly quantity, delivery city"></textarea></div>
+      <button class="btn" type="submit">Send Message</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="cinfo reveal">
+      <ul>
+        <li>{ico("pin", 30)}<span><strong>Address</strong>1, Old Court House Corner, Room No. 11, 1st Floor, Kolkata &ndash; 700001</span></li>
+        <li>{ico("phone", 30)}<span><strong>Call Us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+        <li>{ico("mail", 30)}<span><strong>Send Us Mail</strong><a href="mailto:{EMAIL_S}">{EMAIL_S}</a><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
+        <li>{ico("clock", 30)}<span><strong>Office Time</strong>10:00 am &ndash; 6:00 pm</span></li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/{WA}?text=Hello%2C%20I%20would%20like%20a%20quote." rel="noopener">WhatsApp us</a>
+    </aside>
   </div>
 </div></section>
+<section class="map" aria-label="Office location map"><iframe title="Map: 1 Old Court House Corner, Kolkata" src="https://maps.google.com/maps?q=Old%20Court%20House%20Corner%2C%20Kolkata%20700001&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
 '''
-    lds = [{"@type": "ContactPage", "name": "Contact Golchhashree Polymers & Chemicals", "url": SITE + "/contact/"}]
-    page('contact/', 'Request a quote | Contact Golchhashree, Kolkata',
-         'Request a quote for PVC resin, stabilizers, CPW, stearic acid, calcium carbonate or masterbatches. Call +91 98317 22083 or email sales@golchhashree.com. Office at BBD Bagh, Kolkata.',
-         body, cur='contact/', jsonld=lds)
+    page('contact/', 'Contact Us | Golchhashree Polymers & Chemicals', 'Contact Golchhashree Polymers & Chemicals, 1 Old Court House Corner, Kolkata 700001. Call +91 98317 22083 or send us your requirement.', body, cur='contact/')
 
 def notfound():
-    body = '''<div class="wrap page-title nf"><h1>Page not found</h1><p class="lead">That page does not exist. Try the product list or contact sales.</p><div class="btn-row"><a class="btn btn-primary" href="/products/">Browse products</a><a class="link-arrow" href="/contact/">Contact sales</a></div></div>'''
+    body = banner('Page Not Found', [('404', None)]) + '<section class="section"><div class="container center"><p class="sub">That page does not exist.</p><a class="btn" href="{R}products/">Browse products</a></div></section>'
     page('404.html', 'Page not found | Golchhashree', 'Page not found.', body)
-    # 404 is served from arbitrary depths: make asset paths root-absolute
-    fn = os.path.join(ROOT, '404.html')
-    s = open(fn, encoding='utf-8').read()
-    s = s.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/')
-    s = s.replace('href="products/"', 'href="/products/"').replace('href="industries/"', 'href="/industries/"').replace('href="about/', 'href="/about/').replace('href="contact/', 'href="/contact/').replace('href=""', 'href="/"').replace('href="about/#', 'href="/about/#')
+    fn = os.path.join(ROOT, '404.html'); s = open(fn, encoding='utf-8').read()
+    s = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)', r'\1="/', s).replace("url('assets/", "url('/assets/")
     s = s.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
     open(fn, 'w', encoding='utf-8', newline='\n').write(s)
 
-home(); products_index(); industries(); about(); contact(); notfound()
+home(); products_index(); about(); contact(); notfound()
 for s in DETAIL: product_page(s)
-
-urls = ['', 'products/', 'industries/', 'about/', 'contact/'] + [f'products/{s}/' for s in DETAIL]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-04</lastmod></url>\n' for u in urls) + '</urlset>\n'
-open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(sm)
-open(os.path.join(ROOT, 'robots.txt'), 'w', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+urls = ['', 'products/', 'about/', 'contact/'] + [f'products/{s}/' for s in DETAIL]
+open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-10</lastmod></url>\n' for u in urls) + '</urlset>\n')
 print('ok')
