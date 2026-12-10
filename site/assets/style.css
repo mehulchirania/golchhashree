@@ -1,7 +1,7 @@
 /* Golchhashree Polymers & Chemicals: classic layout, refined. */
 :root{
   --navy:#1a1d3b; --navy-2:#13152c; --navy-3:#0d0f20;
-  --orange:#fd5b1f; --orange-d:#e24a10;
+  --orange:#cf440e; --orange-d:#b13a0b;
   --ink:#16182b; --text:#5d6170; --line:#e6e7ee; --tint:#f5f6f9; --white:#fff;
   --ff-h:'Montserrat',system-ui,sans-serif; --ff-b:'Roboto',system-ui,sans-serif;
   --r:4px; --shadow:0 10px 30px -12px rgba(22,24,43,.18);
@@ -29,7 +29,7 @@ address{font-style:normal}
 /* ---------- header ---------- */
 .topbar{background:#f3f3f5;font-size:13px}
 .topbar-in{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
-.topbar-note{color:#777a88}
+.topbar-note{color:#5d6170}
 .topbar-links{display:flex;gap:22px}
 .topbar-links a{display:inline-flex;align-items:center;gap:6px;color:#555866}
 .topbar-links a:hover{color:var(--orange)}
@@ -40,7 +40,7 @@ address{font-style:normal}
 .hdr-info li{display:flex;align-items:center;gap:12px;font-size:14px}
 .hdr-ico{color:var(--orange)}
 .hdr-info strong,.foot-info strong,.cinfo strong{display:block;font:600 15px/1.3 var(--ff-h);color:var(--ink)}
-.hdr-info a{color:#777a88}
+.hdr-info a{color:#5d6170}
 .hdr-info a:hover{color:var(--orange)}
 .mainnav{background:var(--navy);position:sticky;top:0;z-index:50;transition:box-shadow .3s}
 .mainnav.stuck{box-shadow:0 6px 20px -8px rgba(0,0,0,.45)}
@@ -63,7 +63,7 @@ address{font-style:normal}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;font:600 14px var(--ff-h);padding:14px 30px;border-radius:var(--r);border:0;cursor:pointer;transition:background .25s,transform .25s var(--ease),box-shadow .25s}
-.btn:hover{background:var(--orange-d);transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(253,91,31,.7)}
+.btn:hover{background:var(--orange-d);transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(207,68,14,.7)}
 .btn:active{transform:none}
 
 /* ---------- hero carousel ---------- */
@@ -209,9 +209,9 @@ address{font-style:normal}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .field{margin-bottom:20px}
 .field label{display:block;font:500 14px var(--ff-h);color:var(--ink);margin-bottom:6px}
-.opt{color:#999;font-weight:400}
+.opt{color:#6b6e7c;font-weight:400}
 .field input,.field select,.field textarea{width:100%;font:inherit;color:var(--ink);padding:14px 18px;border:1px solid #dcdde4;border-radius:var(--r);background:#fff;transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(253,91,31,.15)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(207,68,14,.15)}
 .field .invalid{border-color:#d33}
 .form-note{margin:14px 0 0;font-size:14px;color:var(--ink)}
 .cinfo{background:var(--tint);padding:32px 28px;border-radius:var(--r)}
@@ -289,3 +289,12 @@ address{font-style:normal}
   .hero-arrow{display:none}
   .cta-strip-in{justify-content:center;text-align:center}
 }
+/* contrast on dark/orange surfaces */
+.mainnav{color:#fff}
+.testimonials .eyebrow,.testimonials .h-sec em,.foot-links svg,.foot-info li,.foot-grid address svg{color:#ff8a5c}
+.foot-links a:hover,.foot-info a:hover,.side-tel:hover,.totop:hover{color:#ff8a5c}
+.engaged-feats p{opacity:1}
+.btn-wa{background:#17804a}.btn-wa:hover{background:#126a3c}
+.crumbs [aria-current],.crumbs a:hover{color:#a8370a}
+.quote-tab small{opacity:1}
+@media (max-width:860px){.nav-list a[aria-current]{color:#ff8a5c}}

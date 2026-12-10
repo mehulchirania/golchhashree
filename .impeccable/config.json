@@ -389,6 +389,18 @@
         ],
         "createdAt": "2026-12-04T10:28:38.044Z",
         "reason": "Claude decided: scraped copy of the old live site kept as reference, not shipped"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-10T05:16:28.194Z",
+        "reason": "user: owner wants the original golchhashree.com design, which uses Montserrat"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-10T05:16:28.297Z",
+        "reason": "user: owner wants the original golchhashree.com design, which uses Roboto"
       }
     ]
   }
