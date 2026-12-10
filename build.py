@@ -153,17 +153,17 @@ INDUSTRIES = [
  ('agriculture', 'Agriculture', 'Rigid pipes and fittings, flexible tubes, hoses'),
  ('appliances', 'Appliances', 'White goods, kitchen products'),
  ('automotive', 'Automotive', 'Injection moulded products, compounders'),
- ('building', 'Building & Construction', 'Doors, windows, partitions, floor and wall coverings'),
+ ('building', 'Building & construction', 'Doors, windows, partitions, floor and wall coverings'),
  ('cement', 'Cement', 'Speciality chemicals and cement grinding aid'),
- ('consumer', 'Consumer Goods', 'Toys, sports goods, footwear, household goods'),
- ('electrical', 'Electricals & Electronics', 'Wires, cables, electrical conduits'),
- ('fibres', 'Fibres & Filaments', 'Nonwoven, industrial filaments, cosmetic filaments'),
+ ('consumer', 'Consumer goods', 'Toys, sports goods, footwear, household goods'),
+ ('electrical', 'Electricals & electronics', 'Wires, cables, electrical conduits'),
+ ('fibres', 'Fibres & filaments', 'Nonwoven, industrial filaments, cosmetic filaments'),
  ('food', 'Food', 'Films, containers'),
  ('furniture', 'Furniture', 'Injection moulded chairs and tables'),
- ('healthcare', 'HealthCare', 'Blood bags, tubing, heart catheters, IV fluid bags'),
+ ('healthcare', 'Healthcare', 'Blood bags, tubing, heart catheters, IV fluid bags'),
  ('infrastructure', 'Infrastructure', 'Pipes, geotextiles'),
  ('packaging', 'Packaging', 'Bottles and containers, blister packaging, films, woven sacks, bulk packaging'),
- (None, 'Paint & Ink', 'Ask us which products suit your formulation.'),
+ (None, 'Paint & ink', 'Ask us which products suit your formulation.'),
  ('telecom', 'Telecom', 'Telecom ducts, cables and wire, electronic devices'),
 ]
 APPS = [
@@ -187,6 +187,10 @@ EMAIL_S = 'sales@golchhashree.com'; EMAIL_I = 'info@golchhashree.com'
 
 from urllib.parse import quote as urlq
 ICON = {
+ 'shield': '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ 'hands': '<path d="M2 12l4-4 4 2 3-2 3 1 6 5"/><path d="m8 14 3 3a1.5 1.5 0 0 0 2-2"/><path d="m11 13 3 3a1.5 1.5 0 0 0 2-2l-3-3"/><path d="M2 12l4 5 2-1"/>',
+ 'paint': '<path d="M5 3h11v5H5z"/><path d="M16 5.5h2.5V11H11v3"/><path d="M10 14h2v7h-2z"/>',
+ 'pipe': '<path d="M3 8h8a3 3 0 0 1 3 3v10"/><path d="M3 14h4a1 1 0 0 1 1 1v6"/><path d="M3 6v10M12 21h4"/>',
  'chat': '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13h4"/>',
  'phone': '<path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14.5V18a1.5 1.5 0 0 1-1.6 1.5C10.7 19 5 13.3 4.5 6.6A1.5 1.5 0 0 1 5 4z"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.6 2.6 0 0 1 2 2"/>',
  'mail': '<path d="M3 9.5 12 4l9 5.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m3 9.5 9 6 9-6"/>',
@@ -201,7 +205,7 @@ ICON = {
 def ico(n, s=24, cls=''):
     return f'<svg class="ico {cls}" viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
 
-NAV = [('', 'Home'), ('about/', 'About Us'), ('products/', 'Products'), ('contact/', 'Contact Us')]
+NAV = [('', 'Home'), ('about/', 'About us'), ('products/', 'Products'), ('contact/', 'Contact us')]
 SIDEBAR = ['pvc-resin', 'dop', 'dbp', 'cpw', 'tin-stabilizer', 'epoxy-plasticizer', 'pvc-stabilizer', 'titanium-dioxide',
            'calcium-carbonate', 'stearic-acid', 'pe-wax', 'impact-modifier', 'processing-aid', 'pe-masterbatches', 'pigments-colours']
 SHORT = {'dop': 'DOP', 'dbp': 'DBP', 'cpw': 'CPW', 'titanium-dioxide': 'Titanium Dioxide', 'pigments-colours': 'Pigments & Colours'}
@@ -386,7 +390,7 @@ def home():
 </section>
 
 <section class="section"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">What we provide</h2><p class="sub">We are engaged in the import, marketing and distribution of industrial chemicals and polymers.</p></div>
+  <div class="center reveal"><h2 class="h-sec">What we provide</h2><p class="sub">Five product groups for PVC and plastics processors. Pick a product to see grades, brands and packing.</p></div>
   <div class="groups">{tiles}{more}</div>
 </div></section>
 
@@ -404,12 +408,13 @@ def about():
     vals = [('quality', 'Quality services', 'We are committed to ensuring that our products and services conform to quality standards, delivering quality and efficiency.'),
             ('realiability', 'Reliability', 'Our skilful specialists assure the most dependable products and services across diverse industries.'),
             ('fellowship', 'Fellowship', 'We intend to develop business processes which help us create a strong and long-lasting business enterprise.')]
-    vh = ''.join(f'<div class="value reveal"><img src="{{R}}assets/value-{f}.png" alt="" width="64" height="64" loading="lazy"><h3>{t}</h3><p>{d}</p></div>' for f, t, d in vals)
-    inds = ''.join(f'<li class="reveal">{img(f"ind-{f}.png", "") if f else "<span class=ind-ph></span>"}<h3>{E(n)}</h3><p>{E(d)}</p></li>' for f, n, d in INDUSTRIES)
-    body = banner('About Us', [('About Us', None)]) + f'''
+    vmap = {'quality': 'quality', 'realiability': 'shield', 'fellowship': 'hands'}
+    vh = ''.join(f'<div class="value reveal"><span class="value-ico">{ico(vmap[f], 30)}</span><h3>{t}</h3><p>{d}</p></div>' for f, t, d in vals)
+    inds = ''.join(f'<li class="reveal">{img(f"ind-{f}.png", "") if f else "<span class=ind-ph>" + ico('paint', 40) + "</span>"}<h3>{E(n)}</h3><p>{E(d)}</p></li>' for f, n, d in INDUSTRIES)
+    body = banner('About us', [('About us', None)]) + f'''
 <section class="section"><div class="container about-grid">
   <div class="reveal">
-    <h2 class="h-sec left">About us</h2>
+    <h2 class="h-sec left">Who we are</h2>
     <p>We&rsquo;re one of Eastern India&rsquo;s leading chemicals and polymers distributors. Golchhashree Polymers &amp; Chemicals is a one-stop source for all your PVC needs. Our parent company, Golchha Polymers &amp; Chemicals, has been in this business for more than a decade.</p>
     <p>Our biggest asset is our team of dedicated and qualified professionals, committed to excellence and continuous improvement. Our management brings years of experience and a commitment to the philosophy that we all report to our customer, whose needs and direction will lead us to continued success.</p>
     <p>Our company is poised for further growth and expansion as we increase our client base locally as well as nationally.</p>
@@ -432,18 +437,16 @@ def about():
 </div></section>
 {cta_strip()}
 '''
-    page('about/', 'About Us | Golchhashree Polymers & Chemicals', 'Golchhashree Polymers & Chemicals, Kolkata: one of Eastern India’s leading polymer and chemical distributors since 2008. Vision, mission, core values and industries served.', body, cur='about/')
+    page('about/', 'About us | Golchhashree Polymers & Chemicals', 'Golchhashree Polymers & Chemicals, Kolkata: one of Eastern India’s leading polymer and chemical distributors since 2008. Vision, mission, core values and industries served.', body, cur='about/')
 
 # ---------------- PRODUCTS ----------------
 def products_index():
-    order = ['pvc-resin', 'pvc-stabilizer', 'cpw', 'tin-stabilizer', 'stearic-acid', 'calcium-carbonate', 'pe-masterbatches', 'dbp',
-             'dop', 'pigments-colours', 'pe-wax', 'titanium-dioxide', 'processing-aid', 'impact-modifier', 'epoxy-plasticizer']
-    tiles = ''.join(tile(s) for s in order)
-    apps = ''.join(f'<li class="app reveal">{img(f"app-{f}.webp", n) if f else "<span class=app-ph></span>"}<span>{E(n)}</span></li>' for f, n in APPS)
+    tiles = ''.join(f'<div class="pgroup"><div class="pgroup-head reveal"><h3>{E(g)}</h3><p>{E(gd)}</p></div><div class="ptiles">' + ''.join(tile(k) for k, v in P.items() if v[2] == g) + '</div></div>' for g, gd in GROUPS)
+    apps = ''.join(f'<li class="app reveal">{img(f"app-{f}.webp", n) if f else "<span class=app-ph>" + ico('pipe', 64) + "</span>"}<span>{E(n)}</span></li>' for f, n in APPS)
     body = banner('Products', [('Products', None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">Our products</h2><p class="sub">Imported and distributed from Kolkata. Select a product for details, or ask us for a quote.</p></div>
-  <div class="ptiles">{tiles}</div>
+  <div class="center reveal"><h2 class="h-sec">Our products</h2><p class="sub">Fifteen product lines in five groups, stocked in Kolkata. Select a product for grades, brands and packing.</p></div>
+  {tiles}
 </div></section>
 <section class="section tint"><div class="container">
   <div class="center reveal"><h2 class="h-sec">Applications</h2></div>
@@ -458,18 +461,18 @@ def product_page(slug):
     over = ''.join(f'<p>{E(t)}</p>' for t in d['over'])
     rows_ = SPEC[slug][0]
     trs = ''.join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in rows_)
-    grades = (' <span class="grades">' + ''.join(f'<span>{g}</span>' for g in d['grades']) + '</span>') if d['grades'] else ''
-    apps = (f'<h3>{E(d["app_title"])}</h3><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in d['apps']) + '</ul>') if d['apps'] else ''
+    grades = ('<p class="grades">' + ''.join(f'<span>{g}</span>' for g in d['grades']) + '</p>') if d['grades'] else ''
+    apps = (f'<h2 class="h-sub">{E(d["app_title"])}</h2><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in d['apps']) + '</ul>') if d['apps'] else ''
     side = ''.join(f'<li><a href="{phref(s)}"{" aria-current=\"page\"" if s == slug else ""}>{E(pname(s))}{ico("chev", 14)}</a></li>' for s in SIDEBAR)
     body = banner(name, [('Products', '{R}products/'), (pname(slug), None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container pd-grid">
   <article class="pd-main">
     <div class="pd-img reveal">{img(f"hero-{slug}.webp", name, lazy=False)}</div>
-    <h2 class="h-sec left">{E(name)}{grades}</h2>
+    {grades}
     <p class="lead">{E(d['lead'])}</p>
     {over}
     {apps}
-    <h3>Specifications</h3>
+    <h2 class="h-sub">Specifications</h2>
     <div class="spec-wrap"><table class="spec"><tbody>{trs}<tr><th scope="row">Datasheet</th><td>Available on request. <a href="{{R}}contact/?product={slug}#form">Ask for it</a></td></tr></tbody></table></div>
   </article>
   <aside class="pd-side">
@@ -485,7 +488,7 @@ def product_page(slug):
 # ---------------- CONTACT ----------------
 def contact():
     opts = ''.join(f'<option value="{s}">{E(P[s][0])}</option>' for s in SIDEBAR)
-    body = banner('Contact Us', [('Contact Us', None)]) + f'''
+    body = banner('Contact us', [('Contact us', None)]) + f'''
 <section class="section"><div class="container">
   <div class="reveal"><h2 class="h-sec left">Drop us a message</h2><p class="sub left">We&rsquo;re happy to discuss your requirement and answer any question.</p></div>
   <div class="contact-grid">
@@ -516,7 +519,7 @@ def contact():
 </div></section>
 <section class="map" aria-label="Office location map"><iframe title="Map: 1 Old Court House Corner, Kolkata" src="https://maps.google.com/maps?q=Old%20Court%20House%20Corner%2C%20Kolkata%20700001&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
 '''
-    page('contact/', 'Contact Us | Golchhashree Polymers & Chemicals', 'Contact Golchhashree Polymers & Chemicals, 1 Old Court House Corner, Kolkata 700001. Call +91 98317 22083 or send us your requirement.', body, cur='contact/')
+    page('contact/', 'Contact us | Golchhashree Polymers & Chemicals', 'Contact Golchhashree Polymers & Chemicals, 1 Old Court House Corner, Kolkata 700001. Call +91 98317 22083 or send us your requirement.', body, cur='contact/')
 
 def notfound():
     body = banner('Page not found', [('404', None)]) + '<section class="section"><div class="container center"><p class="sub">That page does not exist.</p><a class="btn" href="{R}products/">Browse products</a></div></section>'
