@@ -28,8 +28,9 @@ Design, accessibility, speed
 - No frameworks, no web fonts (system stack), images converted to WebP with width and height set, lazy loading below the fold, hero preloaded via `fetchpriority`. About 1.2 MB of assets in total versus roughly 15 MB of originals.
 
 SEO
-- Unique title and meta description per page, canonical, Open Graph and Twitter tags, `og.jpg`.
-- JSON-LD: LocalBusiness/Organization on every page, plus Product, BreadcrumbList, AboutPage and ContactPage where relevant.
+- Rebuild with `python3 build.py` (needs Pillow). Output goes to `site/`; set `SITE_ROOT` to override.
+- Unique title (home and product titles kept near 60 characters) and meta description per page, canonical, robots (`max-image-preview:large`; 404 is `noindex`), full Open Graph and Twitter tags with `og.jpg` (1200x630, alt, `en_IN`). One `h1` per page.
+- JSON-LD: LocalBusiness/Organization on every page, plus WebSite (home), BreadcrumbList (all indexable inner pages), Product, AboutPage and ContactPage where relevant.
 - `sitemap.xml`, `robots.txt`, clean URLs. Old `.php` URLs need 301 redirects at launch (for example `/PVC_Resin.php` to `/products/pvc-resin/`, `/about-us.php` to `/about/`, `/contact-us.php` to `/contact/`, `/career.php` to `/about/#careers`, `/gallery.php` to `/`).
 
 ## Open questions for the owner

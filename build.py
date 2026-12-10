@@ -1,7 +1,7 @@
 import os, json, html
 from PIL import Image
-ROOT = r'C:\Users\mehul\Documents\Projects\golchhashree\site'
-A = ROOT + r'\assets'
+ROOT = os.environ.get('SITE_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site')
+A = os.path.join(ROOT, 'assets')
 SITE = 'https://golchhashree.com'   # OWNER: confirm canonical domain
 PHONE_D = '+91 98317 22083'; PHONE_T = '+919831722083'; WA = '919831722083'
 ADDR = '1, Old Court House Corner, Room No. 11, 1st Floor, Kolkata - 700001'
@@ -297,7 +297,18 @@ def page(path, title, desc, body, cur='', jsonld=None):
     depth = path.count('/')
     R = '../' * depth
     url = SITE + '/' + path
-    ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + (jsonld or [])}, ensure_ascii=False)
+    crumbs = []
+    if path and not path.endswith('.html'):
+        parts = [p for p in path.split('/') if p]
+        crumbs = [("Home", SITE + "/")]
+        for i, p in enumerate(parts):
+            crumbs.append((p.replace('-', ' ').capitalize() if i else p.capitalize(), SITE + '/' + '/'.join(parts[:i + 1]) + '/'))
+        if len(parts) > 1 and parts[0] == 'products':
+            crumbs[2] = ("Products", crumbs[2][1])
+            crumbs[-1] = (title.split(' | ')[0], crumbs[-1][1])
+        crumbs = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in enumerate(crumbs)]}]
+    site_ld = [{"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Golchhashree Polymers & Chemicals", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"}] if not path else []
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + site_ld + crumbs + (jsonld or [])}, ensure_ascii=False)
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -313,7 +324,15 @@ def page(path, title, desc, body, cur='', jsonld=None):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golchhashree Polymers &amp; Chemicals, Kolkata">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{SITE}/assets/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="icon" href="{{R}}assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&display=swap">
@@ -380,7 +399,7 @@ def home():
 </section>
 
 <section class="section about-intro"><div class="container narrow center reveal">
-  <h2 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h2>
+  <h1 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h1>
   <p>GPCL is engaged in the import and distribution of polymers and industrial chemicals. We have been at the forefront of a constantly evolving polymer market. We believe in developing long-standing relationships with customers and providing excellent service for all their needs. We started with a vision of being one of Eastern India&rsquo;s leading specialists in providing polymer and chemical raw materials to this ever-growing industry.</p>
   <ul class="facts-row">
     <li><b>2008</b><span>In polymer distribution since</span></li>
@@ -423,7 +442,7 @@ def home():
 </div></section>
 {cta_strip()}
 '''
-    page('', 'Golchhashree Polymers & Chemicals | PVC resin, stabilizers & plasticizers, Kolkata',
+    page('', 'PVC resin, stabilizers & plasticizers, Kolkata | Golchhashree',
          'Importers and distributors of PVC resin, PVC and tin stabilizers, CPW, DOP, DBP, stearic acid, calcium carbonate and masterbatches in Kolkata, Eastern India.', body, cur='')
 
 # ---------------- ABOUT ----------------
@@ -587,7 +606,7 @@ def notfound():
     page('404.html', 'Page not found | Golchhashree', 'Page not found.', body)
     fn = os.path.join(ROOT, '404.html'); s = open(fn, encoding='utf-8').read()
     s = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)', r'\1="/', s).replace("url('assets/", "url('/assets/")
-    s = s.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+    s = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', s)
     open(fn, 'w', encoding='utf-8', newline='\n').write(s)
 
 home(); products_index(); about(); contact(); notfound()
