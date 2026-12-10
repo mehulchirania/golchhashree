@@ -20,23 +20,26 @@
   /* hero carousel */
   var hero = document.querySelector('.hero');
   if (hero) {
-    var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.hero-dots button'), i = 0, t;
+    var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.hero-dots button'), i = 0;
     var go = function (n) {
       i = (n + slides.length) % slides.length;
       slides.forEach(function (el, k) { el.classList.toggle('is-active', k === i); el.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
       dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     };
-    var play = function () { if (!reduce) { clearInterval(t); t = setInterval(function () { go(i + 1); }, 6000); } };
-    hero.querySelector('.next').addEventListener('click', function () { go(i + 1); play(); });
-    hero.querySelector('.prev').addEventListener('click', function () { go(i - 1); play(); });
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
-    hero.addEventListener('mouseenter', function () { clearInterval(t); });
-    hero.addEventListener('mouseleave', play);
+    /* autoplay is driven by the active dot's fill animation, so pause/resume never desyncs */
+    hero.querySelector('.hero-dots').addEventListener('animationend', function (e) { if (e.target.hasAttribute('aria-current')) go(i + 1); });
+    var restart = function () { var d = dots[i]; d.removeAttribute('aria-current'); void d.offsetWidth; d.setAttribute('aria-current', 'true'); };
+    hero.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+    hero.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { if (k === i) restart(); else go(k); }); });
+    var pause = function (on) { hero.classList.toggle('paused', on); };
+    hero.addEventListener('mouseenter', function () { pause(true); });
+    hero.addEventListener('mouseleave', function () { pause(false); });
+    hero.addEventListener('focusin', function () { pause(true); });
+    hero.addEventListener('focusout', function () { pause(false); });
     var x0 = null;
     hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    hero.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(t); else play(); });
-    play();
+    hero.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
   }
 
   /* reveal on scroll, staggered within a row */
