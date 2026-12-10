@@ -349,3 +349,9 @@ address{font-style:normal}
 .cform.sent .form-note{color:#17804a;font-weight:500}
 @media (max-width:860px){.groups{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.groups{grid-template-columns:1fr}.values .value+.value{border-left:0;border-top:1px solid var(--line);padding-top:28px}}
+.facts-row{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto 36px;max-width:760px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-row li{padding:22px 12px}
+.facts-row li+li{border-left:1px solid var(--line)}
+.facts-row b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 var(--ff-h);color:var(--ink);margin-bottom:6px}
+.facts-row span{font-size:14px;line-height:1.4;display:block}
+@media (max-width:600px){.facts-row{grid-template-columns:1fr}.facts-row li+li{border-left:0;border-top:1px solid var(--line)}}

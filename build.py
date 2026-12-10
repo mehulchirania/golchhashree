@@ -174,6 +174,8 @@ APPS = [
 ]
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogue.py'), encoding='utf-8').read())
+
 # ================= PAGE TEMPLATES (classic layout, refined) =================
 # Layout follows the original golchhashree.com: top info bar, logo + contact row,
 # dark nav with orange "Request a quote" tab, banner + breadcrumb, product sidebar,
@@ -249,7 +251,7 @@ def footer():
     <div><h2>Products</h2><ul class="foot-links">{prods}</ul></div>
     <div><h2>Office</h2><address>{ico("pin", 18)}<span>1, Old Court House Corner,<br>Room No. 11, 1st Floor,<br>Kolkata &ndash; 700001</span></address></div>
   </div></div>
-  <div class="foot-bottom"><div class="container foot-bottom-in"><span>&copy; 2026 Golchhashree Polymers &amp; Chemicals. All rights reserved.</span><a href="#main" class="totop">Back to top &uarr;</a></div></div>
+  <div class="foot-bottom"><div class="container foot-bottom-in"><span>&copy; 2026 Golchhashree Polymers &amp; Chemicals LLP &middot; GSTIN {GSTIN}</span><a href="#main" class="totop">Back to top &uarr;</a></div></div>
 </footer>
 <script src="{{R}}assets/main.js" defer></script>'''
 
@@ -322,13 +324,13 @@ def cta_strip():
 
 # ---------------- HOME ----------------
 SLIDES = [
- ('a', 'The task of industry is continuously, year on year, to make more and better things, using less of the world&rsquo;s resources.'),
- ('b', 'Without chemistry&rsquo;s contributions, the world would lack colour; we would live in Stone Age conditions, without the many devices that ease our lives and entertain us.'),
+ ('a', 'Resins, stabilizers, plasticizers and additives for PVC processors, stocked in Kolkata.'),
+ ('b', 'Distributors of Goldstab, Shital and KeviChem products, with Formosa and Honeywell grades on hand.'),
  ('c', 'Polymers and industrial chemicals, imported and distributed across Eastern India since 2008.'),
 ]
 TESTI = [
  ('Vamsi Krishna', 'Golchhashree Polymers &amp; Chemicals supplied good quality chemicals on time, which helped to meet my project timelines. They responded promptly and quickly.'),
- ('D. B. Ramachary', 'Happy to mention that Golchhashree Polymers &amp; Chemical products helped my research a lot at the Catalysis laboratory. We order many chemicals where we use them in our new reactions development.'),
+ ('Noopur Prabhakar Walve', 'They shared product details and also guided me on what dosage of calcium I should add in my formulation.'),
  ('Mr. Sukalyan Bhadra', 'I have been using Golchhashree products for the last 3 years. I like Golchhashree, not only because they sell compounds in excellent purity and numerous customized compounds/intermediates, but they are accessible.'),
 ]
 def home():
@@ -358,6 +360,11 @@ def home():
 <section class="section about-intro"><div class="container narrow center reveal">
   <h2 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h2>
   <p>GPCL is engaged in the import and distribution of polymers and industrial chemicals. We have been at the forefront of a constantly evolving polymer market. We believe in developing long-standing relationships with customers and providing excellent service for all their needs. We started with a vision of being one of Eastern India&rsquo;s leading specialists in providing polymer and chemical raw materials to this ever-growing industry.</p>
+  <ul class="facts-row">
+    <li><b>2008</b><span>In polymer distribution since</span></li>
+    <li><b>5</b><span>Product groups, 15 product lines</span></li>
+    <li><b>Kolkata</b><span>Stock and warehouse, delivery by road</span></li>
+  </ul>
   <a class="btn" href="{{R}}about/">Read More</a>
 </div></section>
 

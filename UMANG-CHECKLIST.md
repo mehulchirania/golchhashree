@@ -1,35 +1,23 @@
-# What we need from Umang for the website
+# Website: what's filled in, and what still needs Umang
 
-Anything below that is missing simply stays as it is today. Nothing will be made up.
+Most details were filled from Golchhashree's own IndiaMART catalogue
+(https://www.indiamart.com/golchhashreepolymerschemicals/). Prices were left off on purpose, since they change.
 
-## 1. Before launch (important)
+## Filled in from the catalogue (please glance over)
 
-- [ ] **Contact form activation.** The first enquiry sent from the website triggers an email from FormSubmit to sales@golchhashree.com. Someone must click "Activate" in that email once. Until then, enquiries do not arrive.
-- [ ] **WhatsApp.** Is +91 98317 22083 on WhatsApp? Product pages and the Contact page now have a "WhatsApp us" link to it.
-- [ ] **Distributor logos.** Are KeviChem, Shital and Goldstab still current? Any to add or remove?
+- **7 new product pages:** DOP (UPC, Malaysia, 200 kg barrels), Epoxy Plasticizer (Shital ESBO, 200 kg drums), Titanium Dioxide (rutile, China, 25 kg bags), P.E. Wax (imported PE wax, Qualiwax PE3, Honeywell AC 316A, Goldstab one-pack lubricant), Impact Modifier (Shital IM 333, Formosa M-41, CPE), Processing Aid (Shital LP 40, Formosa P 201), Pigments & Colours.
+- **Existing pages extended:** brands, grades, packing and minimum order for PVC Stabilizer (Goldstab), Tin Stabilizer (Shital), Stearic Acid (SK), Calcium Carbonate (GP 3 / GP 3C), DBP (Marvel), CPW.
+- **Home page:** two new banner lines about what you supply and the brands you distribute, plus a facts row (since 2008, 5 product groups, Kolkata stock and warehouse).
+- **Testimonial:** the lab-research quote is replaced by a real IndiaMART review from Noopur Prabhakar Walve (Navi Mumbai).
+- **Footer:** legal name "LLP" and GSTIN 19AARFG1308G1ZD.
 
-## 2. Product details (biggest improvement)
+## Still needs Umang
 
-For each product you stock, whatever you have of:
-
-- Grades (e.g. PVC resin K-57, K-67)
-- Packing (25 kg bag, 200 kg drum, etc.)
-- Country of origin or manufacturer
-- Minimum order quantity
-- Key specs from the datasheet (purity, chlorine %, particle size, etc.)
-
-Products that have no page yet and need at least 2 lines each: **DOP, Epoxy Plasticizer, Titanium Dioxide, P.E. Wax, Impact Modifier, Processing Aid, Pigments & Colours.**
-
-## 3. Trust and credibility
-
-- [ ] **Testimonials.** 2 or 3 real quotes from customers, with name, company and city, and permission to show them. If not available, we will remove this section.
-- [ ] **A few honest numbers.** Years in business, approximate number of customers, states you deliver to, monthly volume. Only figures you are happy to stand behind.
-
-## 4. Photos
-
-- [ ] A real photo of the office, warehouse, stock or team, to replace the stock flask photo on the About page.
-- [ ] Optional: better product photos.
-
-## 5. Home page banner
-
-- [ ] Two of the three banner slides carry general quotations about industry. A short line about what Golchhashree supplies and to whom would work better. Send any wording you like, or approve one we draft.
+- [ ] **Activate the contact form:** click "Activate" in the one-time FormSubmit email that arrives at sales@golchhashree.com after the first enquiry.
+- [ ] **WhatsApp:** confirm +91 98317 22083 is on WhatsApp.
+- [ ] **PVC Resin and P.E. Masterbatches:** not in the IndiaMART catalogue. Are they still supplied? If yes: brand, origin, grades, packing.
+- [ ] **CPW:** chlorine content and grade. The old site says "97% to 98% chlorines", which is not a realistic figure for CPW, so it is left off.
+- [ ] **Is all of this current?** Brands, packing sizes and minimum orders, especially the Formosa and Honeywell grades.
+- [ ] **Testimonials:** the other two quotes (Vamsi Krishna, Mr. Sukalyan Bhadra) came from the old site without company names. A company name and city would make them more credible.
+- [ ] **Address:** IndiaMART shows "11, 1st Floor, Lal Bazar, Kolkata 700001". The website says "1, Old Court House Corner, Room No. 11, 1st Floor". Which is correct?
+- [ ] **Photo:** a real office, warehouse or team photo for the About page.
