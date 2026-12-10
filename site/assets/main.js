@@ -56,32 +56,114 @@
     els.forEach(function (el) { io.observe(el); });
   } else els.forEach(function (el) { el.classList.add('in'); });
 
-  /* contact form: prefill product from ?product=, compose a mailto */
-  var f = document.getElementById('form');
+  /* home product tabs */
+  var tabs = document.querySelector('.ptabs');
+  if (tabs) tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#pcards .pcard').forEach(function (c) {
+      var show = f === 'all' || c.dataset.g === f;
+      c.hidden = !show; c.classList.remove('pop');
+      if (show && !reduce) { void c.offsetWidth; c.classList.add('pop'); }
+    });
+  });
+
+  /* enquiry sending, shared by the quick picker and the plain form */
+  var SEND_URL = 'https://formsubmit.co/ajax/sales@golchhashree.com';
+  function send(data, note, onOk, onDone) {
+    data._template = 'table';
+    fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw 0; }); })
+      .then(onOk)
+      .catch(function () {
+        var body = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+        location.href = 'mailto:sales@golchhashree.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+        note.textContent = 'We could not send it from here, so your email app should open with the message ready. Or call +91 98317 22083.';
+      })
+      .then(onDone);
+  }
+  var q = new URLSearchParams(location.search).get('product');
+
+  /* switch between quick picker and plain form */
+  var wrap = document.getElementById('form');
+  if (wrap) {
+    var wz = wrap.querySelector('.wizard'), plain = document.getElementById('form-plain');
+    wrap.addEventListener('click', function (e) {
+      var m = e.target.closest('[data-mode]'); if (!m) return;
+      var toPlain = m.dataset.mode === 'plain';
+      wz.hidden = toPlain; plain.hidden = !toPlain;
+      (toPlain ? plain.querySelector('input:not([type=hidden]):not(.hp)') : wz.querySelector('.wz-step:not([hidden]) input')).focus();
+    });
+  }
+
+  /* quick picker */
+  if (wz) {
+    var steps = wz.querySelectorAll('.wz-step'), n = steps.length, cur = 0;
+    var bar = wz.querySelector('.wz-bar span'), back = wz.querySelector('.wz-back'), next = wz.querySelector('.wz-next'), wnote = wz.querySelector('.wz-note');
+    if (q) { var pre = wz.querySelector('input[data-slug="' + q + '"]'); if (pre) pre.checked = true; }
+    var picked = function (name) { return Array.prototype.map.call(wz.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }); };
+    var show = function (i) {
+      cur = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      bar.style.width = ((i + 1) / n * 100) + '%';
+      back.hidden = i === 0;
+      next.textContent = i === n - 1 ? 'Send enquiry' : 'Next';
+      wnote.textContent = '';
+    };
+    var valid = function () {
+      var s = steps[cur], radios = s.querySelectorAll('input[type=radio], input[type=checkbox]');
+      if (radios.length && !s.querySelector('input:checked')) { wnote.textContent = 'Please pick an option to continue.'; return false; }
+      if (cur === n - 1) {
+        var ok = true;
+        s.querySelectorAll('input[required], .wz-email:not([hidden]) input').forEach(function (el) { var bad = !el.value.trim(); el.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; } });
+        if (!ok) { wnote.textContent = 'Please add your details so we can reach you.'; return false; }
+      }
+      return true;
+    };
+    /* single-choice steps move on by themselves */
+    wz.addEventListener('change', function (e) {
+      if (e.target.name === 'w-via') wz.querySelector('.wz-email').hidden = e.target.value !== 'Email';
+      if (e.target.type === 'radio' && cur < n - 1) setTimeout(function () { show(cur + 1); }, 220);
+    });
+    back.addEventListener('click', function () { show(cur - 1); });
+    next.addEventListener('click', function () {
+      if (!valid()) return;
+      if (cur < n - 1) return show(cur + 1);
+      var v = function (id) { return wz.querySelector(id).value.trim(); };
+      var prods = picked('w-product').join(', ');
+      var data = { Products: prods, 'Monthly quantity': picked('w-qty')[0], 'Buying frequency': picked('w-freq')[0], Delivery: picked('w-city')[0],
+        'Contact via': picked('w-via')[0], Name: v('#w-name'), Phone: v('#w-phone'), Email: v('#w-email'), Company: v('#w-company'), _subject: 'Quote request: ' + prods };
+      next.disabled = true; next.textContent = 'Sending…';
+      send(data, wnote, function () {
+        var dl = wz.querySelector('.wz-summary');
+        ['Products', 'Monthly quantity', 'Buying frequency', 'Delivery', 'Contact via'].forEach(function (k) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = data[k]; dl.appendChild(dt); dl.appendChild(dd); });
+        steps.forEach(function (s) { s.hidden = true; });
+        wz.querySelector('.wz-nav').hidden = true; wz.querySelector('.mode-switch').hidden = true; bar.style.width = '100%';
+        var done = wz.querySelector('.wz-done'); done.hidden = false; done.focus();
+      }, function () { next.disabled = false; next.textContent = 'Send enquiry'; });
+    });
+    show(0);
+  }
+
+  /* plain form */
+  var f = document.getElementById('form-plain');
   if (f) {
-    var q = new URLSearchParams(location.search).get('product'), sel = f.querySelector('#f-product');
+    var sel = f.querySelector('#f-product');
     if (q && sel.querySelector('option[value="' + q + '"]')) sel.value = q;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true;
+      var ok = true, note = f.querySelector('.form-note');
       f.querySelectorAll('[required]').forEach(function (el) { var bad = !el.value.trim(); el.classList.toggle('invalid', bad); if (bad && ok) { el.focus(); ok = false; } });
-      var note = f.querySelector('.form-note');
       if (!ok) { note.textContent = 'Please fill in your name and phone number.'; return; }
+      if (f.querySelector('[name=_honey]').value) return;
       var v = function (id) { return f.querySelector(id).value.trim(); };
       var prod = sel.value ? sel.options[sel.selectedIndex].text : 'General enquiry';
-      var data = { Name: v('#f-name'), Phone: v('#f-phone'), Email: v('#f-email'), Product: prod, Message: v('#f-msg'), _subject: 'Website enquiry: ' + prod, _template: 'table', _honey: f.querySelector('[name=_honey]').value };
-      var mailto = function () {
-        var body = 'Name: ' + data.Name + '\nPhone: ' + data.Phone + '\nEmail: ' + data.Email + '\nProduct: ' + prod + '\n\n' + data.Message;
-        location.href = 'mailto:sales@golchhashree.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
-        note.textContent = 'We could not send it from here, so your email app should open with the message ready. Or call +91 98317 22083.';
-      };
       var sb = f.querySelector('button[type=submit]'), label = sb.querySelector('.btn-label');
       sb.disabled = true; label.textContent = 'Sending…'; note.textContent = '';
-      fetch('https://formsubmit.co/ajax/sales@golchhashree.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw 0; }); })
-        .then(function () { f.reset(); note.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.'; f.classList.add('sent'); })
-        .catch(mailto)
-        .then(function () { sb.disabled = false; label.textContent = 'Send message'; });
+      send({ Name: v('#f-name'), Phone: v('#f-phone'), Email: v('#f-email'), Product: prod, Message: v('#f-msg'), _subject: 'Website enquiry: ' + prod }, note,
+        function () { f.reset(); note.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.'; f.classList.add('sent'); },
+        function () { sb.disabled = false; label.textContent = 'Send message'; });
     });
   }
 })();

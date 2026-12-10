@@ -184,6 +184,22 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogue.py
 import re
 E = html.escape
 EMAIL_S = 'sales@golchhashree.com'; EMAIL_I = 'info@golchhashree.com'
+WA_LINK = 'https://wa.me/919831722083?text=' + 'Hello%2C%20I%20have%20an%20enquiry.'
+# OWNER: paste the real profile URLs here. Empty ones are hidden automatically.
+SOCIAL = [('LinkedIn', ''), ('Facebook', ''), ('Instagram', ''), ('X', '')]
+GLYPH = {
+ 'WhatsApp': 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z',
+ 'LinkedIn': 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+ 'Facebook': 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+ 'Instagram': 'M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z',
+ 'X': 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+}
+def glyph(n, sz=18):
+    return f'<svg class="ico glyph" viewBox="0 0 24 24" width="{sz}" height="{sz}" fill="currentColor" aria-hidden="true"><path d="{GLYPH[n]}"/></svg>'
+def socials(cls):
+    # Until real URLs are filled in, icons still show (demo) but point to '#'.
+    items = ''.join(f'<li><a href="{u or "#"}"{" rel=noopener target=_blank" if u else ""} aria-label="Golchhashree on {n}">{glyph(n, 16)}</a></li>' for n, u in SOCIAL)
+    return f'<ul class="social {cls}">{items}</ul>' if items else ''
 
 from urllib.parse import quote as urlq
 ICON = {
@@ -217,7 +233,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="topbar"><div class="container topbar-in">
-    <span class="topbar-note">Importers &amp; distributors of polymers and industrial chemicals, Kolkata</span>
+    <div class="topbar-left">{socials("social-top")}<span class="topbar-note">Importers &amp; distributors of polymers and industrial chemicals, Kolkata</span></div>
     <ul class="topbar-links">
       <li><a href="mailto:{EMAIL_S}">{ico("mail", 14)}{EMAIL_S}</a></li>
       <li><a href="mailto:{EMAIL_I}">{ico("mail", 14)}{EMAIL_I}</a></li>
@@ -227,6 +243,7 @@ def header(cur):
     <a class="logo" href="{{R}}" aria-label="Golchhashree Polymers &amp; Chemicals, home"><img src="{{R}}assets/logo.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187"></a>
     <ul class="hdr-info">
       <li><span class="hdr-ico">{ico("phone", 30)}</span><span><strong>Call us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+      <li><span class="hdr-ico hdr-wa">{glyph("WhatsApp", 22)}</span><span><strong>WhatsApp</strong><a href="{WA_LINK}" rel="noopener" target="_blank">Message us</a></span></li>
       <li><span class="hdr-ico">{ico("mail", 30)}</span><span><strong>Send us mail</strong><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
     </ul>
   </div></div>
@@ -245,12 +262,13 @@ def footer():
     <a class="logo" href="{{R}}"><img src="{{R}}assets/logo-white.png" alt="Golchhashree Polymers &amp; Chemicals" width="436" height="187" loading="lazy"></a>
     <ul class="foot-info">
       <li>{ico("phone", 30)}<span><strong>Call us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+      <li>{glyph("WhatsApp", 26)}<span><strong>WhatsApp</strong><a href="{WA_LINK}" rel="noopener" target="_blank">Message us</a></span></li>
       <li>{ico("mail", 30)}<span><strong>Send us mail</strong><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
       <li>{ico("clock", 30)}<span><strong>Office hours</strong>10:00 am &ndash; 6:00 pm</span></li>
     </ul>
   </div></div>
   <div class="foot-mid"><div class="container foot-grid">
-    <div><h2>About us</h2><p>We&rsquo;re one of Eastern India&rsquo;s leading chemicals and polymers distributors. Golchhashree Polymers &amp; Chemicals is a respected name in chemical distribution and trading in Kolkata, founded in 2008.</p></div>
+    <div><h2>About us</h2><p>We&rsquo;re one of Eastern India&rsquo;s leading chemicals and polymers distributors. Golchhashree Polymers &amp; Chemicals is a respected name in chemical distribution and trading in Kolkata, founded in 2008.</p>{socials("social-foot")}</div>
     <div><h2>Useful links</h2><ul class="foot-links">{links}</ul></div>
     <div><h2>Products</h2><ul class="foot-links">{prods}</ul></div>
     <div><h2>Office</h2><address>{ico("pin", 18)}<span>1, Old Court House Corner,<br>Room No. 11, 1st Floor,<br>Kolkata &ndash; 700001</span></address></div>
@@ -346,12 +364,12 @@ def home():
              ('quality', 'Best quality', 'Win the confidence of customers by supplying quality products and services.'),
              ('reach', 'Feasibility', 'Cater to every customer, every time, anywhere and everywhere.')]
     feat = ''.join(f'<li class="reveal"><span class="ef-ico">{ico(i, 26)}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in feats)
-    lead = {'Resins': 'pvc-resin', 'Stabilizers': 'pvc-stabilizer', 'Plasticizers': 'cpw', 'Fillers and additives': 'calcium-carbonate', 'Masterbatches and pigments': 'pe-masterbatches'}
-    def gcard(g, gd):
-        items = ''.join(f'<li><a href="{phref(k)}">{E(pname(k))}</a></li>' for k, v in P.items() if v[2] == g)
-        return f'<article class="gcard reveal"><div class="gcard-img">{img(f"tile-{lead[g]}.webp", "")}</div><div class="gcard-body"><h3>{E(g)}</h3><p>{E(gd)}</p><ul class="chips">{items}</ul></div></article>'
-    tiles = ''.join(gcard(g, gd) for g, gd in GROUPS)
-    more = f'<article class="gcard gcard-ask reveal"><div class="gcard-body"><h3>Looking for something else?</h3><p>Tell us the grade and quantity you need and we will let you know if we can supply it.</p><a class="btn" href="{{R}}contact/#form">Ask us</a><a class="gcard-all" href="{{R}}products/">View all products {ico("chev", 14)}</a></div></article>'
+    gslug = lambda g: g.split()[0].lower()
+    tabs = '<button type="button" role="tab" aria-selected="true" data-f="all">All <span>' + str(len(P)) + '</span></button>' + ''.join(
+        f'<button type="button" role="tab" aria-selected="false" data-f="{gslug(g)}">{E(g)} <span>{sum(1 for v in P.values() if v[2] == g)}</span></button>' for g, _ in GROUPS)
+    order = [k for g, _ in GROUPS for k, v in P.items() if v[2] == g]
+    tiles = ''.join(f'''<a class="pcard" href="{phref(k)}" data-g="{gslug(P[k][2])}"><span class="pcard-img">{img(f"tile-{k}.webp", "")}</span><span class="pcard-body"><small>{E(P[k][2])}</small><b>{E(pname(k))}</b><em>{E(P[k][1])}</em></span></a>''' for k in order)
+    more = ''
     testi = ''.join(f'''<figure class="testi reveal"><blockquote><p>{q}</p></blockquote><figcaption><span class="avatar" aria-hidden="true">{n.replace("Mr. ", "")[0]}</span>{n}</figcaption></figure>''' for n, q in TESTI)
     body = f'''
 <section class="hero" aria-roledescription="carousel" aria-label="Highlights">
@@ -390,8 +408,13 @@ def home():
 </section>
 
 <section class="section"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">What we provide</h2><p class="sub">Five product groups for PVC and plastics processors. Pick a product to see grades, brands and packing.</p></div>
-  <div class="groups">{tiles}{more}</div>
+  <div class="prod-head reveal">
+    <div><h2 class="h-sec left">What we provide</h2><p class="sub left">Fifteen product lines for PVC and plastics processors. Pick one to see grades, brands and packing.</p></div>
+    <a class="link-more" href="{{R}}products/">View all products {ico("chev", 14)}</a>
+  </div>
+  <div class="ptabs reveal" role="tablist" aria-label="Filter products by group">{tabs}</div>
+  <div class="pcards" id="pcards">{tiles}</div>
+  <div class="prod-ask reveal"><p><b>Looking for something else?</b> Tell us the grade and quantity and we will let you know if we can supply it.</p><a class="btn" href="{{R}}contact/#form">Ask us</a></div>
 </div></section>
 
 <section class="section testimonials"><div class="container">
@@ -488,11 +511,45 @@ def product_page(slug):
 # ---------------- CONTACT ----------------
 def contact():
     opts = ''.join(f'<option value="{s}">{E(P[s][0])}</option>' for s in SIDEBAR)
+    def chips(name, items, kind='radio'):
+        return '<div class="chips-pick">' + ''.join(f'<label class="pick"><input type="{kind}" name="{name}" value="{E(v)}"{f" data-slug={k}" if k else ""}><span>{E(v)}</span></label>' for k, v in items) + '</div>'
+    prod_groups = ''.join(f'<div class="pick-group"><p>{E(g)}</p>' + chips('w-product', [(k, pname(k)) for k, v in P.items() if v[2] == g], 'checkbox') + '</div>' for g, _ in GROUPS)
+    prod_groups += '<div class="pick-group"><p>Other</p>' + chips('w-product', [('other', 'Something else')], 'checkbox') + '</div>'
+    steps = [
+      ('What do you need?', 'Pick one or more.', prod_groups, True),
+      ('How much do you need each month?', '', chips('w-qty', [(None, x) for x in ['Under 500 kg', '500 kg to 2 tonnes', '2 to 10 tonnes', 'Over 10 tonnes', 'Not sure yet']]), False),
+      ('How often do you buy?', '', chips('w-freq', [(None, x) for x in ['One-time order', 'Every month', 'Every few months', 'Need a sample first']]), False),
+      ('Where should we deliver?', '', chips('w-city', [(None, x) for x in ['Kolkata', 'Elsewhere in West Bengal', 'Eastern India (Odisha, Bihar, Jharkhand, North East)', 'Rest of India', 'Outside India']]), False),
+      ('How should we reach you?', '', chips('w-via', [(None, x) for x in ['Call', 'WhatsApp', 'Email']]) + '''<div class="row2 wz-fields">
+          <div class="field"><label for="w-name">Your name</label><input id="w-name" autocomplete="name" required></div>
+          <div class="field"><label for="w-phone">Phone</label><input id="w-phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="field wz-email" hidden><label for="w-email">Email</label><input id="w-email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="w-company">Company <span class="opt">(optional)</span></label><input id="w-company" autocomplete="organization"></div>''', True),
+    ]
+    n = len(steps)
+    fs = ''.join(f'''<fieldset class="wz-step" data-step="{i+1}"{"" if i == 0 else " hidden"}>
+        <legend><span class="wz-count">Step {i+1} of {n}</span>{E(q)}</legend>{f'<p class="wz-hint">{E(h)}</p>' if h else ''}
+        {body}
+      </fieldset>''' for i, (q, h, body, _) in enumerate(steps))
+    wizard = f'''<div class="wizard" data-steps="{n}">
+      <div class="wz-bar" aria-hidden="true"><span></span></div>
+      {fs}
+      <div class="wz-done" hidden tabindex="-1"><h3>Thank you, we have your enquiry.</h3><p>We will get back to you shortly by your chosen method.</p><dl class="wz-summary"></dl></div>
+      <div class="wz-nav">
+        <button type="button" class="btn btn-ghost wz-back" hidden>Back</button>
+        <button type="button" class="btn wz-next">Next</button>
+      </div>
+      <p class="form-note wz-note" role="status" aria-live="polite"></p>
+      <p class="mode-switch">Prefer to type? <button type="button" class="linkish" data-mode="plain">Fill in the form instead</button></p>
+    </div>'''
     body = banner('Contact us', [('Contact us', None)]) + f'''
 <section class="section"><div class="container">
-  <div class="reveal"><h2 class="h-sec left">Drop us a message</h2><p class="sub left">We&rsquo;re happy to discuss your requirement and answer any question.</p></div>
+  <div class="reveal"><h2 class="h-sec left">Get a quote</h2><p class="sub left">Answer a few quick questions, it takes under a minute. We reply with availability and rates.</p></div>
   <div class="contact-grid">
-    <form class="cform reveal" id="form" action="https://formsubmit.co/{EMAIL_S}" method="post" novalidate>
+    <div class="contact-main reveal" id="form">
+    {wizard}
+    <form class="cform" id="form-plain" hidden action="https://formsubmit.co/{EMAIL_S}" method="post" novalidate>
       <input type="hidden" name="_subject" value="Website enquiry"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -505,15 +562,19 @@ def contact():
       <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="6" placeholder="Grade, monthly quantity, delivery city"></textarea></div>
       <button class="btn" type="submit"><span class="btn-label">Send message</span></button>
       <p class="form-note" role="status" aria-live="polite"></p>
+      <p class="mode-switch"><button type="button" class="linkish" data-mode="wizard">Use the quick picker instead</button></p>
     </form>
+    </div>
     <aside class="cinfo reveal">
       <ul>
         <li>{ico("pin", 30)}<span><strong>Address</strong>1, Old Court House Corner, Room No. 11, 1st Floor, Kolkata &ndash; 700001</span></li>
         <li>{ico("phone", 30)}<span><strong>Call us</strong><a href="tel:{PHONE_T}">{PHONE_D}</a></span></li>
+        <li>{glyph("WhatsApp", 26)}<span><strong>WhatsApp</strong><a href="{WA_LINK}" rel="noopener" target="_blank">+91 98317 22083</a></span></li>
         <li>{ico("mail", 30)}<span><strong>Send us mail</strong><a href="mailto:{EMAIL_S}">{EMAIL_S}</a><a href="mailto:{EMAIL_I}">{EMAIL_I}</a></span></li>
         <li>{ico("clock", 30)}<span><strong>Office hours</strong>10:00 am &ndash; 6:00 pm</span></li>
       </ul>
-      <a class="btn btn-wa" href="https://wa.me/{WA}?text=Hello%2C%20I%20would%20like%20a%20quote." rel="noopener">WhatsApp us</a>
+      <a class="btn btn-wa" href="{WA_LINK}" rel="noopener" target="_blank">{glyph("WhatsApp", 18)} Chat on WhatsApp</a>
+      {socials("social-contact")}
     </aside>
   </div>
 </div></section>
