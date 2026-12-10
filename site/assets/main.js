@@ -69,9 +69,19 @@
       if (!ok) { note.textContent = 'Please fill in your name and phone number.'; return; }
       var v = function (id) { return f.querySelector(id).value.trim(); };
       var prod = sel.value ? sel.options[sel.selectedIndex].text : 'General enquiry';
-      var body = 'Name: ' + v('#f-name') + '\nPhone: ' + v('#f-phone') + '\nEmail: ' + v('#f-email') + '\nProduct: ' + prod + '\n\n' + v('#f-msg');
-      location.href = 'mailto:sales@golchhashree.com?subject=' + encodeURIComponent('Enquiry: ' + prod) + '&body=' + encodeURIComponent(body);
-      note.textContent = 'Your email app should open with the message ready to send. If it does not, call +91 98317 22083.';
+      var data = { Name: v('#f-name'), Phone: v('#f-phone'), Email: v('#f-email'), Product: prod, Message: v('#f-msg'), _subject: 'Website enquiry: ' + prod, _template: 'table', _honey: f.querySelector('[name=_honey]').value };
+      var mailto = function () {
+        var body = 'Name: ' + data.Name + '\nPhone: ' + data.Phone + '\nEmail: ' + data.Email + '\nProduct: ' + prod + '\n\n' + data.Message;
+        location.href = 'mailto:sales@golchhashree.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+        note.textContent = 'We could not send it from here, so your email app should open with the message ready. Or call +91 98317 22083.';
+      };
+      var sb = f.querySelector('button[type=submit]'), label = sb.querySelector('.btn-label');
+      sb.disabled = true; label.textContent = 'Sending…'; note.textContent = '';
+      fetch('https://formsubmit.co/ajax/sales@golchhashree.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw 0; }); })
+        .then(function () { f.reset(); note.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.'; f.classList.add('sent'); })
+        .catch(mailto)
+        .then(function () { sb.disabled = false; label.textContent = 'Send Message'; });
     });
   }
 })();

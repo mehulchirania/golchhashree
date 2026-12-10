@@ -183,7 +183,9 @@ import re
 E = html.escape
 EMAIL_S = 'sales@golchhashree.com'; EMAIL_I = 'info@golchhashree.com'
 
+from urllib.parse import quote as urlq
 ICON = {
+ 'chat': '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13h4"/>',
  'phone': '<path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5 5l1.4-2.2L19 14.5V18a1.5 1.5 0 0 1-1.6 1.5C10.7 19 5 13.3 4.5 6.6A1.5 1.5 0 0 1 5 4z"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.6 2.6 0 0 1 2 2"/>',
  'mail': '<path d="M3 9.5 12 4l9 5.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m3 9.5 9 6 9-6"/>',
  'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -338,8 +340,12 @@ def home():
              ('quality', 'Best Quality', 'Win the confidence of customers by supplying quality products and services.'),
              ('reach', 'Feasibility', 'Cater to every customer, every time, anywhere and everywhere.')]
     feat = ''.join(f'<li class="reveal">{ico(i, 44)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in feats)
-    tiles = ''.join(tile(s) for s in FEATURED)
-    more = '<a class="ptile ptile-more reveal" href="{R}products/"><span>Click to see more products <b>&rarr;</b></span></a>'
+    lead = {'Resins': 'pvc-resin', 'Stabilizers': 'pvc-stabilizer', 'Plasticizers': 'cpw', 'Fillers and additives': 'calcium-carbonate', 'Masterbatches and pigments': 'pe-masterbatches'}
+    def gcard(g, gd):
+        items = ''.join(f'<li><a href="{phref(k)}">{E(pname(k))}</a></li>' for k, v in P.items() if v[2] == g)
+        return f'<article class="gcard reveal"><div class="gcard-img">{img(f"tile-{lead[g]}.webp", "")}</div><div class="gcard-body"><h3>{E(g)}</h3><p>{E(gd)}</p><ul class="chips">{items}</ul></div></article>'
+    tiles = ''.join(gcard(g, gd) for g, gd in GROUPS)
+    more = f'<article class="gcard gcard-ask reveal"><div class="gcard-body"><h3>Looking for something else?</h3><p>Tell us the grade and quantity you need and we will let you know if we can supply it.</p><a class="btn" href="{{R}}contact/#form">Ask us</a><a class="gcard-all" href="{{R}}products/">View all products {ico("chev", 14)}</a></div></article>'
     testi = ''.join(f'''<figure class="testi reveal"><blockquote><p>{q}</p></blockquote><figcaption><span class="avatar" aria-hidden="true">{n.replace("Mr. ", "")[0]}</span>{n}</figcaption></figure>''' for n, q in TESTI)
     body = f'''
 <section class="hero" aria-roledescription="carousel" aria-label="Highlights">
@@ -350,7 +356,6 @@ def home():
 </section>
 
 <section class="section about-intro"><div class="container narrow center reveal">
-  <span class="eyebrow">Who we are</span>
   <h2 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h2>
   <p>GPCL is engaged in the import and distribution of polymers and industrial chemicals. We have been at the forefront of a constantly evolving polymer market. We believe in developing long-standing relationships with customers and providing excellent service for all their needs. We started with a vision of being one of Eastern India&rsquo;s leading specialists in providing polymer and chemical raw materials to this ever-growing industry.</p>
   <a class="btn" href="{{R}}about/">Read More</a>
@@ -374,11 +379,11 @@ def home():
 
 <section class="section"><div class="container">
   <div class="center reveal"><h2 class="h-sec">What We Provide</h2><p class="sub">We are engaged in the import, marketing and distribution of industrial chemicals and polymers.</p></div>
-  <div class="ptiles">{tiles}{more}</div>
+  <div class="groups">{tiles}{more}</div>
 </div></section>
 
 <section class="section testimonials"><div class="container">
-  <div class="center reveal"><span class="eyebrow">Testimonials</span><h2 class="h-sec light">What <em>Clients</em> Say</h2><p class="sub">We are able to guarantee a very high level of satisfaction for our clients.</p></div>
+  <div class="center reveal"><h2 class="h-sec light">What <em>Clients</em> Say</h2><p class="sub">We are able to guarantee a very high level of satisfaction for our clients.</p></div>
   <div class="testi-grid">{testi}</div>
 </div></section>
 {cta_strip()}
@@ -391,7 +396,7 @@ def about():
     vals = [('quality', 'Quality Services', 'We are committed to ensuring that our products and services conform to quality standards, delivering quality and efficiency.'),
             ('realiability', 'Reliability', 'Our skilful specialists assure the most dependable products and services across diverse industries.'),
             ('fellowship', 'Fellowship', 'We intend to develop business processes which help us create a strong and long-lasting business enterprise.')]
-    vh = ''.join(f'<div class="card value reveal"><img src="{{R}}assets/value-{f}.png" alt="" width="64" height="64" loading="lazy"><h3>{t}</h3><p>{d}</p></div>' for f, t, d in vals)
+    vh = ''.join(f'<div class="value reveal"><img src="{{R}}assets/value-{f}.png" alt="" width="64" height="64" loading="lazy"><h3>{t}</h3><p>{d}</p></div>' for f, t, d in vals)
     inds = ''.join(f'<li class="reveal">{img(f"ind-{f}.png", "") if f else "<span class=ind-ph></span>"}<h3>{E(n)}</h3><p>{E(d)}</p></li>' for f, n, d in INDUSTRIES)
     body = banner('About Us', [('About Us', None)]) + f'''
 <section class="section"><div class="container about-grid">
@@ -414,7 +419,7 @@ def about():
 </div></section>
 
 <section class="section" id="industries"><div class="container">
-  <div class="center reveal"><span class="eyebrow">Industries</span><h2 class="h-sec">Industries We Serve</h2></div>
+  <div class="center reveal"><h2 class="h-sec">Industries We Serve</h2></div>
   <ul class="inds">{inds}</ul>
 </div></section>
 {cta_strip()}
@@ -429,7 +434,7 @@ def products_index():
     apps = ''.join(f'<li class="app reveal">{img(f"app-{f}.webp", n) if f else "<span class=app-ph></span>"}<span>{E(n)}</span></li>' for f, n in APPS)
     body = banner('Products', [('Products', None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container">
-  <div class="center reveal"><span class="eyebrow">What we provide</span><h2 class="h-sec">Our Products</h2><p class="sub">Imported and distributed from Kolkata. Select a product for details, or ask us for a quote.</p></div>
+  <div class="center reveal"><h2 class="h-sec">Our Products</h2><p class="sub">Imported and distributed from Kolkata. Select a product for details, or ask us for a quote.</p></div>
   <div class="ptiles">{tiles}</div>
 </div></section>
 <section class="section tint"><div class="container">
@@ -461,7 +466,7 @@ def product_page(slug):
   </article>
   <aside class="pd-side">
     <nav class="side-list" aria-label="All products"><h2>All Products</h2><ul>{side}</ul></nav>
-    <div class="side-quote"><h2>Need a quote for {E(pname(slug))}?</h2><p>Tell us the grade, quantity and delivery city.</p><a class="btn" href="{{R}}contact/?product={slug}#form">Request A Quote</a><a class="side-tel" href="tel:{PHONE_T}">{ico("phone", 18)} {PHONE_D}</a></div>
+    <div class="side-quote"><h2>Need a quote for {E(pname(slug))}?</h2><p>Tell us the grade, quantity and delivery city.</p><a class="btn" href="{{R}}contact/?product={slug}#form">Request A Quote</a><a class="side-tel" href="tel:{PHONE_T}">{ico("phone", 18)} {PHONE_D}</a><a class="side-wa" href="https://wa.me/{WA}?text={urlq('Hello, I would like a quote for ' + name + '.')}" rel="noopener">{ico("chat", 18)} WhatsApp us about {E(pname(slug))}</a></div>
   </aside>
 </div></section>
 <!-- {d['owner']} -->
@@ -476,7 +481,8 @@ def contact():
 <section class="section"><div class="container">
   <div class="reveal"><h2 class="h-sec left">Drop Us A Message</h2><p class="sub left">We&rsquo;re happy to discuss your requirement and answer any question.</p></div>
   <div class="contact-grid">
-    <form class="cform reveal" id="form" action="mailto:{EMAIL_S}" method="post" enctype="text/plain" novalidate>
+    <form class="cform reveal" id="form" action="https://formsubmit.co/{EMAIL_S}" method="post" novalidate>
+      <input type="hidden" name="_subject" value="Website enquiry"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
@@ -486,7 +492,7 @@ def contact():
         <div class="field"><label for="f-product">Product</label><select id="f-product" name="product"><option value="">General enquiry</option>{opts}</select></div>
       </div>
       <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="6" placeholder="Grade, monthly quantity, delivery city"></textarea></div>
-      <button class="btn" type="submit">Send Message</button>
+      <button class="btn" type="submit"><span class="btn-label">Send Message</span></button>
       <p class="form-note" role="status" aria-live="polite"></p>
     </form>
     <aside class="cinfo reveal">

@@ -315,3 +315,37 @@ address{font-style:normal}
 .crumbs [aria-current],.crumbs a:hover{color:#a8370a}
 .quote-tab small{opacity:1}
 @media (max-width:860px){.nav-list a[aria-current]{color:#ff8a5c}}
+
+/* ---------- product groups (home) ---------- */
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.gcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .35s var(--ease),transform .35s var(--ease),border-color .35s}
+.gcard:hover{box-shadow:var(--shadow);transform:translateY(-4px);border-color:transparent}
+.gcard-img{aspect-ratio:16/9;overflow:hidden;background:var(--tint)}
+.gcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gcard:hover .gcard-img img{transform:scale(1.05)}
+.gcard-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.gcard h3{font-size:19px;margin-bottom:6px}
+.gcard p{font-size:15px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips a{display:block;font:500 13px var(--ff-h);color:var(--ink);background:var(--tint);border:1px solid var(--line);padding:6px 12px;border-radius:20px;transition:background .2s,color .2s,border-color .2s}
+.chips a:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.gcard-ask{background:var(--navy);border-color:var(--navy);color:#c9cbd8}
+.gcard-ask .gcard-body{justify-content:center;padding:36px 32px}
+.gcard-ask h3{color:#fff;font-size:22px}
+.gcard-ask p{font-size:15px}
+.gcard-ask .btn{align-self:flex-start}
+.gcard-all{display:inline-flex;align-items:center;gap:6px;margin-top:20px;color:#fff;font:600 14px var(--ff-h)}
+.gcard-all:hover{color:#ff8a5c}
+.gcard-all svg{transition:transform .25s var(--ease)}
+.gcard-all:hover svg{transform:translateX(4px)}
+/* core values without card boxes */
+.values .value{padding:8px 20px}
+.values .value+.value{border-left:1px solid var(--line)}
+/* product sidebar whatsapp, form */
+.side-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#c9cbd8;font-size:14px}
+.side-wa:hover{color:#ff8a5c}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.btn:disabled{opacity:.7;cursor:progress;transform:none;box-shadow:none}
+.cform.sent .form-note{color:#17804a;font-weight:500}
+@media (max-width:860px){.groups{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.groups{grid-template-columns:1fr}.values .value+.value{border-left:0;border-top:1px solid var(--line);padding-top:28px}}
