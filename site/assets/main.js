@@ -81,7 +81,7 @@
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw 0; }); })
         .then(function () { f.reset(); note.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.'; f.classList.add('sent'); })
         .catch(mailto)
-        .then(function () { sb.disabled = false; label.textContent = 'Send Message'; });
+        .then(function () { sb.disabled = false; label.textContent = 'Send message'; });
     });
   }
 })();
