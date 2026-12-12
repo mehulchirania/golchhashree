@@ -174,11 +174,11 @@ APPS = [
 ]
 
 # Application -> products. Each link is backed by that product's own copy (apps lists, overview or spec rows).
-# Applications with no supporting product copy (plastisol, TPR) map to nothing and are not made clickable.
+# Plastisol and TPR pages use standard industry pairings of resins, plasticizers, fillers and colours rather than product-page copy.
 APP_SLUG = {'PVC Pipe & Fitting': 'pvc-pipes-fittings', 'PVC Cable Compounds': 'pvc-cable', 'Plastisol Compounds': 'plastisol',
             'PVC Footwear': 'pvc-footwear', 'CPVC Compounds for Pipes & Fittings': 'cpvc-pipes-fittings',
             'PVC Flexible Tubing & Suction Hose': 'pvc-tubing-hose', 'WPC-PVC, PVC Foam Board, Edge Banding Tapes, Laminates': 'foam-board-wpc',
-            'Polyolefin / Engg Compound + Masterbatch': 'polyolefin', 'PVC Film': 'pvc-film', 'TPR Compound': 'tpr'}
+            'Polyolefin / Engg Compound + Masterbatch': 'polyolefin', 'PVC Film': 'pvc-film', 'TPR Compound': 'tpr-compound'}
 APP_PRODUCTS = {
  'pvc-pipes-fittings': ['pvc-resin', 'pvc-stabilizer', 'tin-stabilizer', 'stearic-acid', 'calcium-carbonate', 'pe-wax', 'impact-modifier', 'processing-aid'],
  'pvc-cable': ['pvc-resin', 'cpw', 'dop', 'calcium-carbonate'],
@@ -188,12 +188,15 @@ APP_PRODUCTS = {
  'foam-board-wpc': ['pvc-stabilizer', 'impact-modifier', 'processing-aid'],
  'polyolefin': ['pe-masterbatches', 'calcium-carbonate'],
  'pvc-film': ['pvc-resin', 'tin-stabilizer', 'cpw', 'dop', 'epoxy-plasticizer', 'pe-masterbatches'],
+ 'plastisol': ['pvc-resin', 'dop', 'dbp', 'epoxy-plasticizer', 'pvc-stabilizer', 'calcium-carbonate', 'titanium-dioxide', 'pigments-colours'],
+ 'tpr-compound': ['calcium-carbonate', 'titanium-dioxide', 'pigments-colours', 'stearic-acid'],
 }
 # Sentence-case names and short intros for the application pages. Intros only restate what the product pages already say.
 APP_NAME = {'pvc-pipes-fittings': 'PVC pipe and fitting', 'pvc-cable': 'PVC cable compounds', 'pvc-footwear': 'PVC footwear',
             'cpvc-pipes-fittings': 'CPVC compounds for pipes and fittings', 'pvc-tubing-hose': 'PVC flexible tubing and suction hose',
             'foam-board-wpc': 'WPC-PVC, PVC foam board, edge banding tapes and laminates',
-            'polyolefin': 'Polyolefin and engineering compounds with masterbatch', 'pvc-film': 'PVC film'}
+            'polyolefin': 'Polyolefin and engineering compounds with masterbatch', 'pvc-film': 'PVC film',
+            'plastisol': 'Plastisol compounds', 'tpr-compound': 'TPR compound'}
 APP_INTRO = {
  'pvc-pipes-fittings': 'PVC resin, stabilizers, lubricants, impact modifiers, processing aids and fillers used in rigid PVC pipes and fittings. Each product page lists grades, brands and packing.',
  'pvc-cable': 'PVC resin, DOP and chlorinated paraffin wax plasticizers, and calcium carbonate filler for PVC wire and cable compounds.',
@@ -203,6 +206,8 @@ APP_INTRO = {
  'foam-board-wpc': 'A stabilizer, impact modifier and processing aid for foam board, rigid sheets and WPC sheets.',
  'polyolefin': 'Colour masterbatches, with a database of more than 1000 shades, and calcium carbonate filler for polypropylene and polyethylene compounds.',
  'pvc-film': 'PVC resin, tin stabilizer, plasticizers and colour masterbatches for PVC film, including calendering, shrink and rigid film.',
+ 'plastisol': 'Plastisol is a liquid mix of PVC resin and plasticizer. PVC resin, plasticizers, a stabilizer, fillers and colours are the materials commonly used to make it.',
+ 'tpr-compound': 'TPR, or thermoplastic rubber, compounds are soft, flexible materials used in footwear and similar products. Fillers, a pigment and colour system, and a lubricant are commonly added to them.',
 }
 SLUG_APP = {v: k for k, v in APP_SLUG.items()}
 
