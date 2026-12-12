@@ -478,18 +478,21 @@ address{font-style:normal}
 .wz-back[hidden],.wz-nav[hidden],.mode-switch[hidden]{display:none}
 .social .glyph{margin:0}
 
-/* ---------- application filter (products page) ---------- */
-.app-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:inherit;outline-offset:-3px}
-.app:has(.app-btn){transition:transform .35s var(--ease),box-shadow .35s,outline-color .2s}
+/* ---------- products: view toggle, application links, used-in chips ---------- */
+.view-toggle{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:0 auto 36px;padding:4px;background:var(--tint);border-radius:var(--r)}
+.view-toggle a{padding:10px 22px;border-radius:calc(var(--r) - 1px);font:600 15px var(--ff-h);color:var(--ink);transition:background .25s,color .25s}
+.view-toggle a:hover{color:var(--orange)}
+.view-toggle a[aria-current]{background:#fff;color:var(--orange);box-shadow:0 1px 6px -2px rgba(22,24,43,.25)}
+.view-toggle a:focus-visible,.app-link:focus-visible,.used-in a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.view[hidden]{display:none}
+html:not(.has-views) .view+.view{margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
+.app-link{display:block;height:100%;color:inherit}
 .app small{display:block;margin-top:4px;font:500 12px/1.3 var(--ff-b,inherit);color:var(--muted,#6b6f80)}
-.app-btn:hover span{color:var(--orange)}
-.app-btn:focus-visible{outline:3px solid var(--orange)}
-.app:has(.app-btn[aria-pressed="true"]){outline:3px solid var(--orange);outline-offset:-3px}
-.app-btn[aria-pressed="true"] span{color:var(--orange)}
-.pfilter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:28px 0 8px;padding:14px 18px;background:var(--tint);border-left:4px solid var(--orange);border-radius:var(--r)}
-.pfilter[hidden],.pfilter-none[hidden],.pgroup[hidden],.ptile[hidden]{display:none}
-.pfilter-t{margin:0;font:600 18px/1.4 var(--ff-h);color:var(--ink)}
-.pfilter-t:focus{outline:none}
-.pfilter-none{margin:24px 0}
-#pgroups{scroll-margin-top:96px}
-@media (prefers-reduced-motion:no-preference){.pfilter:not([hidden]){animation:pfin .35s var(--ease)}@keyframes pfin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
+.app-link:hover span{color:var(--orange)}
+.app-intro{max-width:720px;margin-bottom:32px}
+.app-intro .lead{margin-bottom:12px}
+.app-tiles{margin-top:20px}
+.used-in ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.used-in a{display:inline-block;font:600 13px var(--ff-h);background:var(--tint);color:var(--ink);padding:6px 14px;border-radius:20px;border:1px solid var(--line);transition:color .25s,border-color .25s}
+.used-in a:hover{color:var(--orange);border-color:var(--orange)}
+@media (max-width:600px){.view-toggle{width:100%}.view-toggle a{flex:1;text-align:center;padding:10px 8px}}

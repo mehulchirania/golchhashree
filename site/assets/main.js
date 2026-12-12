@@ -167,41 +167,26 @@
     });
   }
 
-  /* products page: filter products by application (#app=<id>) */
-  var pg = document.getElementById('pgroups'), appBtns = document.querySelectorAll('.app-btn');
-  if (pg && appBtns.length) {
-    var bar = document.getElementById('pfilter'), none = document.querySelector('.pfilter-none');
-    var label = bar.querySelector('strong'), head = bar.querySelector('.pfilter-t');
-    var apply = function (id, scroll) {
-      var name = '';
-      appBtns.forEach(function (b) { var on = b.getAttribute('data-app') === id; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) name = b.getAttribute('data-name'); });
-      if (!name) id = '';
-      var shown = 0;
-      pg.querySelectorAll('.ptile').forEach(function (t) {
-        var ok = !id || (' ' + t.getAttribute('data-apps') + ' ').indexOf(' ' + id + ' ') > -1;
-        t.hidden = !ok; if (ok) shown++;
+  /* products page: switch between "By product" and "By application" views (both stay visible without JS) */
+  var views = document.querySelectorAll('.view'), toggles = document.querySelectorAll('.view-toggle a');
+  if (views.length && toggles.length) {
+    var show = function () {
+      var id = location.hash.replace('#', '');
+      if (id !== 'by-application') id = 'by-product';
+      views.forEach(function (v) { v.hidden = v.id !== id; });
+      toggles.forEach(function (a) {
+        if (a.getAttribute('data-view') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
-      pg.querySelectorAll('.pgroup').forEach(function (g) { g.hidden = !g.querySelector('.ptile:not([hidden])'); });
-      bar.hidden = !id; none.hidden = !(id && !shown);
-      label.textContent = name;
-      if (scroll && id) {
-        pg.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        head.focus({ preventScroll: true });
-      }
     };
-    var fromHash = function () { var m = /(?:^|[#&])app=([\w-]+)/.exec(location.hash); apply(m ? m[1] : '', !!m); };
-    appBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var id = b.getAttribute('data-app');
-        if (b.getAttribute('aria-pressed') === 'true') { history.replaceState(null, '', location.pathname + location.search); apply('', false); return; }
-        history.replaceState(null, '', '#app=' + id); apply(id, true);
+    document.documentElement.classList.add('has-views');
+    window.addEventListener('hashchange', show);
+    toggles.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        history.replaceState(null, '', a.getAttribute('href'));
+        show();
       });
     });
-    bar.querySelector('.pfilter-x').addEventListener('click', function () {
-      history.replaceState(null, '', location.pathname + location.search); apply('', false);
-      pg.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    });
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
+    show();
   }
 })();

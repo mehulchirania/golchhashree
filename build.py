@@ -189,6 +189,22 @@ APP_PRODUCTS = {
  'polyolefin': ['pe-masterbatches', 'calcium-carbonate'],
  'pvc-film': ['pvc-resin', 'tin-stabilizer', 'cpw', 'dop', 'epoxy-plasticizer', 'pe-masterbatches'],
 }
+# Sentence-case names and short intros for the application pages. Intros only restate what the product pages already say.
+APP_NAME = {'pvc-pipes-fittings': 'PVC pipe and fitting', 'pvc-cable': 'PVC cable compounds', 'pvc-footwear': 'PVC footwear',
+            'cpvc-pipes-fittings': 'CPVC compounds for pipes and fittings', 'pvc-tubing-hose': 'PVC flexible tubing and suction hose',
+            'foam-board-wpc': 'WPC-PVC, PVC foam board, edge banding tapes and laminates',
+            'polyolefin': 'Polyolefin and engineering compounds with masterbatch', 'pvc-film': 'PVC film'}
+APP_INTRO = {
+ 'pvc-pipes-fittings': 'PVC resin, stabilizers, lubricants, impact modifiers, processing aids and fillers used in rigid PVC pipes and fittings. Each product page lists grades, brands and packing.',
+ 'pvc-cable': 'PVC resin, DOP and chlorinated paraffin wax plasticizers, and calcium carbonate filler for PVC wire and cable compounds.',
+ 'pvc-footwear': 'A stabilizer and two plasticizers, DOP and chlorinated paraffin wax, for PVC compounds. Both plasticizers list footwear and soles among their uses.',
+ 'cpvc-pipes-fittings': 'Our liquid tin stabilizer lists CPVC pipes and fittings among its uses, with heat stability and transparency in small dosage.',
+ 'pvc-tubing-hose': 'Stabilizers and chlorinated paraffin wax for PVC tubing, including hose pipes, garden pipes and tubing for irrigation and industrial use.',
+ 'foam-board-wpc': 'A stabilizer, impact modifier and processing aid for foam board, rigid sheets and WPC sheets.',
+ 'polyolefin': 'Colour masterbatches, with a database of more than 1000 shades, and calcium carbonate filler for polypropylene and polyethylene compounds.',
+ 'pvc-film': 'PVC resin, tin stabilizer, plasticizers and colour masterbatches for PVC film, including calendering, shrink and rigid film.',
+}
+SLUG_APP = {v: k for k, v in APP_SLUG.items()}
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogue.py'), encoding='utf-8').read())
 
@@ -309,7 +325,7 @@ ORG = {
  "address": {"@type": "PostalAddress", "streetAddress": "1, Old Court House Corner, Room No. 11, 1st Floor", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700001", "addressCountry": "IN"},
  "areaServed": ["Eastern India", "India"]}
 
-def page(path, title, desc, body, cur='', jsonld=None):
+def page(path, title, desc, body, cur='', jsonld=None, trail=None):
     depth = path.count('/')
     R = '../' * depth
     url = SITE + '/' + path
@@ -322,6 +338,8 @@ def page(path, title, desc, body, cur='', jsonld=None):
         if len(parts) > 1 and parts[0] == 'products':
             crumbs[2] = ("Products", crumbs[2][1])
             crumbs[-1] = (title.split(' | ')[0], crumbs[-1][1])
+        if trail:
+            crumbs = [("Home", SITE + "/")] + [(t, SITE + '/' + u) for t, u in trail]
         crumbs = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in enumerate(crumbs)]}]
     site_ld = [{"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Golchhashree Polymers & Chemicals", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"}] if not path else []
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + site_ld + crumbs + (jsonld or [])}, ensure_ascii=False)
@@ -371,8 +389,7 @@ def page(path, title, desc, body, cur='', jsonld=None):
     open(fn, 'w', encoding='utf-8', newline='\n').write(doc)
 
 def tile(s):
-    da = ' '.join(a for a, ps in APP_PRODUCTS.items() if s in ps)
-    return f'''<a class="ptile reveal" href="{phref(s)}" data-apps="{da}"><span class="ptile-img">{img(f"tile-{s}.webp", P[s][0])}</span><span class="ptile-name">{E(P[s][0])}</span></a>'''
+    return f'''<a class="ptile reveal" href="{phref(s)}"><span class="ptile-img">{img(f"tile-{s}.webp", P[s][0])}</span><span class="ptile-name">{E(P[s][0])}</span></a>'''
 
 def cta_strip():
     return f'''<section class="cta-strip" style="background-image:url('{{R}}assets/cta-bg.webp')"><div class="container cta-strip-in">
@@ -507,18 +524,22 @@ def products_index():
         if not APP_PRODUCTS.get(sl):
             return f'<li class="app reveal">{pic}<span>{E(n)}</span></li>'
         c = len(APP_PRODUCTS[sl])
-        return f'<li class="app reveal"><button type="button" class="app-btn" data-app="{sl}" data-name="{E(n)}" aria-pressed="false">{pic}<span>{E(n)}<small>{c} product{"s" if c != 1 else ""}</small></span></button></li>'
+        return f'<li class="app reveal"><a class="app-link" href="{{R}}applications/{sl}/">{pic}<span>{E(n)}<small>{c} product{"s" if c != 1 else ""}</small></span></a></li>'
     apps = ''.join(app_li(f, n) for f, n in APPS)
     body = banner('Products', [('Products', None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">Our products</h2><p class="sub">Fifteen product lines in five groups, stocked in Kolkata. Select a product for grades, brands and packing.</p></div>
-  <div class="pfilter" id="pfilter" hidden><p class="pfilter-t" role="status" aria-live="polite" tabindex="-1">Products for <strong></strong></p><button type="button" class="btn btn-ghost pfilter-x">Show all products</button></div>
-  <p class="pfilter-none" hidden>No products match this application yet. <a href="{{R}}contact/#form">Ask us</a>.</p>
-  <div id="pgroups">{tiles}</div>
-</div></section>
-<section class="section tint" id="applications"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">Applications</h2><p class="sub">Select an application to see the products we supply for it.</p></div>
-  <ul class="apps">{apps}</ul>
+  <nav class="view-toggle" aria-label="Browse products">
+    <a href="#by-product" data-view="by-product" aria-current="true">By product</a>
+    <a href="#by-application" data-view="by-application">By application</a>
+  </nav>
+  <div class="view" id="by-product">
+    <div class="center reveal"><h2 class="h-sec">Our products</h2><p class="sub">Fifteen product lines in five groups, stocked in Kolkata. Select a product for grades, brands and packing.</p></div>
+    {tiles}
+  </div>
+  <div class="view" id="by-application">
+    <div class="center reveal"><h2 class="h-sec">Applications</h2><p class="sub">Select an application to see the products we supply for it.</p></div>
+    <ul class="apps">{apps}</ul>
+  </div>
 </div></section>
 {cta_strip()}
 '''
@@ -531,6 +552,8 @@ def product_page(slug):
     trs = ''.join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k, v in rows_)
     grades = ('<p class="grades">' + ''.join(f'<span>{g}</span>' for g in d['grades']) + '</p>') if d['grades'] else ''
     apps = (f'<h2 class="h-sub">{E(d["app_title"])}</h2><ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in d['apps']) + '</ul>') if d['apps'] else ''
+    used = [a for a, ps in APP_PRODUCTS.items() if slug in ps]
+    used_in = ('<div class="used-in"><h2 class="h-sub">Used in</h2><ul>' + ''.join(f'<li><a href="{{R}}applications/{a}/">{E(APP_NAME[a])}</a></li>' for a in used) + '</ul></div>') if used else ''
     side = ''.join(f'<li><a href="{phref(s)}"{" aria-current=\"page\"" if s == slug else ""}>{E(pname(s))}{ico("chev", 14)}</a></li>' for s in SIDEBAR)
     body = banner(name, [('Products', '{R}products/'), (pname(slug), None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container pd-grid">
@@ -540,6 +563,7 @@ def product_page(slug):
     <p class="lead">{E(d['lead'])}</p>
     {over}
     {apps}
+    {used_in}
     <h2 class="h-sub">Specifications</h2>
     <div class="spec-wrap"><table class="spec"><tbody>{trs}<tr><th scope="row">Datasheet</th><td>Available on request. <a href="{{R}}contact/?product={slug}#form">Ask for it</a></td></tr></tbody></table></div>
   </article>
@@ -552,6 +576,25 @@ def product_page(slug):
 '''
     lds = [{"@type": "Product", "name": name, "description": d['desc'], "image": SITE + f"/assets/hero-{slug}.webp", "brand": {"@id": SITE + "/#org"}, "url": SITE + f"/products/{slug}/"}]
     page(f'products/{slug}/', d['title'] + ' | Golchhashree', d['desc'], body, cur='products/', jsonld=lds)
+
+# ---------------- APPLICATIONS ----------------
+def application_page(sl):
+    name = APP_NAME[sl]; ps = APP_PRODUCTS[sl]; intro = APP_INTRO[sl]
+    h1 = f'Products for {name}'
+    cards = ''.join(tile(p) for p in ps)
+    body = banner(h1, [('Products', '{R}products/'), (name, None)], 'banner-products.webp') + f'''
+<section class="section"><div class="container">
+  <div class="app-intro reveal"><p class="lead">{E(intro)}</p><p><a href="{{R}}products/#by-application">&larr; All applications</a></p></div>
+  <h2 class="h-sub">{len(ps)} product{"s" if len(ps) != 1 else ""} for this application</h2>
+  <div class="ptiles app-tiles">{cards}</div>
+</div></section>
+<section class="section tint"><div class="container center reveal">
+  <h2 class="h-sec">Need a quote?</h2><p class="sub">Tell us the grade, quantity and delivery city.</p>
+  <a class="btn" href="{{R}}contact/#form">Get a quote</a>
+</div></section>
+'''
+    page(f'applications/{sl}/', f'{h1} | Golchhashree', f'{intro}'[:300], body, cur='products/',
+         trail=[('Products', 'products/'), (name, f'applications/{sl}/')])
 
 # ---------------- CONTACT ----------------
 def contact():
@@ -637,7 +680,8 @@ def notfound():
 
 home(); products_index(); about(); contact(); notfound()
 for s in DETAIL: product_page(s)
-urls = ['', 'products/', 'about/', 'contact/'] + [f'products/{s}/' for s in DETAIL]
+for s in APP_NAME: application_page(s)
+urls = ['', 'products/', 'about/', 'contact/'] + [f'products/{s}/' for s in DETAIL] + [f'applications/{s}/' for s in APP_NAME]
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>2026-12-10</lastmod></url>\n' for u in urls) + '</urlset>\n')
