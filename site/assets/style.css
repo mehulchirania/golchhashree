@@ -487,8 +487,12 @@ address{font-style:normal}
 .view[hidden]{display:none}
 html:not(.has-views) .view+.view{margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
 .app-link{display:block;height:100%;color:inherit}
-.app small{display:block;margin-top:4px;font:500 12px/1.3 var(--ff-b,inherit);color:var(--muted,#6b6f80)}
+.app small{display:block;margin-top:4px;font:500 12px/1.3 var(--ff-b);color:var(--text)}
+.app-link{overflow:hidden}
+.app img{transition:transform .6s var(--ease)}
+.app-link:hover img{transform:scale(1.06)}
 .app-link:hover span{color:var(--orange)}
+@media (prefers-reduced-motion:reduce){.app,.app img,.ptile,.ptile img{transition:none}.app:hover,.ptile:hover{transform:none}.app-link:hover img,.ptile:hover img{transform:none}}
 .app-intro{max-width:720px;margin-bottom:32px}
 .app-intro .lead{margin-bottom:12px}
 .app-tiles{margin-top:20px}
