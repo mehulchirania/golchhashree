@@ -234,8 +234,8 @@ GLYPH = {
 def glyph(n, sz=18):
     return f'<svg class="ico glyph" viewBox="0 0 24 24" width="{sz}" height="{sz}" fill="currentColor" aria-hidden="true"><path d="{GLYPH[n]}"/></svg>'
 def socials(cls):
-    # Until real URLs are filled in, icons still show (demo) but point to '#'.
-    items = ''.join(f'<li><a href="{u or "#"}"{" rel=noopener target=_blank" if u else ""} aria-label="Golchhashree on {n}">{glyph(n, 16)}</a></li>' for n, u in SOCIAL)
+    # Only accounts with a real URL in SOCIAL are shown; empty ones render nothing.
+    items = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank" aria-label="Golchhashree on {n}">{glyph(n, 16)}</a></li>' for n, u in SOCIAL if u)
     return f'<ul class="social {cls}">{items}</ul>' if items else ''
 
 from urllib.parse import quote as urlq
