@@ -438,7 +438,7 @@ def home():
 </section>
 
 <section class="section about-intro"><div class="container narrow center reveal">
-  <h1 class="h-sec">Imports and Distribution of Polymers and Industrial Chemicals</h1>
+  <h1 class="h-sec">Imports and distribution of polymers and industrial chemicals</h1>
   <p>GPCL is engaged in the import and distribution of polymers and industrial chemicals. We have been at the forefront of a constantly evolving polymer market. We believe in developing long-standing relationships with customers and providing excellent service for all their needs. We started with a vision of being one of Eastern India&rsquo;s leading specialists in providing polymer and chemical raw materials to this ever-growing industry.</p>
   <ul class="facts-row">
     <li><b>2008</b><span>In polymer distribution since</span></li>

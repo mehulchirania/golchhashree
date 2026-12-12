@@ -1,7 +1,7 @@
 /* Golchhashree Polymers & Chemicals: classic layout, refined. */
 :root{
   --navy:#1a1d3b; --navy-2:#13152c; --navy-3:#0d0f20;
-  --orange:#cf440e; --orange-d:#b13a0b;
+  --orange:#c8420e; --orange-d:#b13a0b;
   --ink:#16182b; --text:#5d6170; --line:#e6e7ee; --tint:#f5f6f9; --white:#fff;
   --ff-h:'Montserrat',system-ui,sans-serif; --ff-b:'Roboto',system-ui,sans-serif;
   --r:4px; --shadow:0 10px 30px -12px rgba(22,24,43,.18);
@@ -93,8 +93,8 @@ address{font-style:normal}
 .hero-arrow.prev{left:clamp(16px,2.5vw,36px)}.hero-arrow.prev svg{transform:rotate(180deg)}
 .hero-arrow.next{right:clamp(16px,2.5vw,36px)}
 .hero-dots{position:absolute;z-index:2;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:10px}
-.hero-dots button{position:relative;width:44px;height:16px;border:0;padding:0;background:none;cursor:pointer}
-.hero-dots button::before,.hero-dots button::after{content:"";position:absolute;left:0;right:0;top:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+.hero-dots button{position:relative;width:44px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.hero-dots button::before,.hero-dots button::after{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
 .hero-dots button::after{background:#fff;transform:scaleX(0);transform-origin:left}
 .hero-dots button:hover::before{background:rgba(255,255,255,.7)}
 .hero-dots button[aria-current]::after{animation:dotfill 6.5s linear forwards}
@@ -471,7 +471,7 @@ address{font-style:normal}
 .wz-summary dt{font:600 14px var(--ff-h);color:var(--ink)}
 .wz-summary dd{margin:0}
 .mode-switch{margin:18px 0 0;font-size:14px;color:var(--text)}
-.linkish{background:none;border:0;padding:0;font:600 14px var(--ff-b);color:var(--orange);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkish{background:none;border:0;padding:4px 0;min-height:24px;font:600 14px var(--ff-b);color:var(--orange);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .linkish:hover{color:var(--orange-d)}
 .cform:not([hidden]){background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px)}
 @media (max-width:600px){.pick span{padding:10px 14px;font-size:14px}}
@@ -500,3 +500,6 @@ html:not(.has-views) .view+.view{margin-top:64px;padding-top:48px;border-top:1px
 .used-in a{display:inline-block;font:600 13px var(--ff-h);background:var(--tint);color:var(--ink);padding:6px 14px;border-radius:20px;border:1px solid var(--line);transition:color .25s,border-color .25s}
 .used-in a:hover{color:var(--orange);border-color:var(--orange)}
 @media (max-width:600px){.view-toggle{width:100%}.view-toggle a{flex:1;text-align:center;padding:10px 8px}}
+
+/* audit: minimum 24px touch targets for standalone small links */
+.totop,.link-more,.topbar-links a{display:inline-flex;align-items:center;min-height:24px}
