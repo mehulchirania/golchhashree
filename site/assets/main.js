@@ -173,11 +173,23 @@
     var show = function () {
       var id = location.hash.replace('#', '');
       if (id !== 'by-application') id = 'by-product';
-      views.forEach(function (v) { v.hidden = v.id !== id; });
-      toggles.forEach(function (a) {
-        if (a.getAttribute('data-view') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      views.forEach(function (v) {
+        var on = v.id === id, was = !v.hidden;
+        v.hidden = !on; v.classList.remove('view-in');
+        if (on && !was && animate) { v.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); void v.offsetWidth; v.classList.add('view-in'); }
       });
+      toggles.forEach(function (a) {
+        if (a.getAttribute('data-view') === id) { a.setAttribute('aria-current', 'true'); pill(a); } else a.removeAttribute('aria-current');
+      });
+      animate = true;
     };
+    var bar = toggles[0].parentNode, animate = false;
+    var pill = function (a) { bar.style.setProperty('--pw', a.offsetWidth + 'px'); bar.style.setProperty('--px', a.offsetLeft + 'px'); };
+    var repill = function () { var c = bar.querySelector('[aria-current]'); if (c) pill(c); };
+    window.addEventListener('resize', repill);
+    if (document.fonts) document.fonts.ready.then(repill);
+    bar.classList.add('no-anim');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.remove('no-anim'); }); });
     document.documentElement.classList.add('has-views');
     window.addEventListener('hashchange', show);
     toggles.forEach(function (a) {
