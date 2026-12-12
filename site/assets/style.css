@@ -27,7 +27,7 @@ address{font-style:normal}
 .ico{flex:none}
 
 /* ---------- header ---------- */
-.topbar{background:#f3f3f5;font-size:13px;line-height:1}
+.topbar{background:#f3f3f5;font-size:13px;line-height:1.4}
 .topbar-in{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
 .topbar-note{color:#5d6170}
 .topbar-links{display:flex;align-items:center;gap:20px}
