@@ -477,3 +477,19 @@ address{font-style:normal}
 @media (max-width:600px){.pick span{padding:10px 14px;font-size:14px}}
 .wz-back[hidden],.wz-nav[hidden],.mode-switch[hidden]{display:none}
 .social .glyph{margin:0}
+
+/* ---------- application filter (products page) ---------- */
+.app-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:inherit;outline-offset:-3px}
+.app:has(.app-btn){transition:transform .35s var(--ease),box-shadow .35s,outline-color .2s}
+.app small{display:block;margin-top:4px;font:500 12px/1.3 var(--ff-b,inherit);color:var(--muted,#6b6f80)}
+.app-btn:hover span{color:var(--orange)}
+.app-btn:focus-visible{outline:3px solid var(--orange)}
+.app:has(.app-btn[aria-pressed="true"]){outline:3px solid var(--orange);outline-offset:-3px}
+.app-btn[aria-pressed="true"] span{color:var(--orange)}
+.pfilter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:28px 0 8px;padding:14px 18px;background:var(--tint);border-left:4px solid var(--orange);border-radius:var(--r)}
+.pfilter[hidden],.pfilter-none[hidden],.pgroup[hidden],.ptile[hidden]{display:none}
+.pfilter-t{margin:0;font:600 18px/1.4 var(--ff-h);color:var(--ink)}
+.pfilter-t:focus{outline:none}
+.pfilter-none{margin:24px 0}
+#pgroups{scroll-margin-top:96px}
+@media (prefers-reduced-motion:no-preference){.pfilter:not([hidden]){animation:pfin .35s var(--ease)}@keyframes pfin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}

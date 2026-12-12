@@ -173,6 +173,22 @@ APPS = [
  ('film', 'PVC Film'), ('tpr', 'TPR Compound'),
 ]
 
+# Application -> products. Each link is backed by that product's own copy (apps lists, overview or spec rows).
+# Applications with no supporting product copy (plastisol, TPR) map to nothing and are not made clickable.
+APP_SLUG = {'PVC Pipe & Fitting': 'pvc-pipes-fittings', 'PVC Cable Compounds': 'pvc-cable', 'Plastisol Compounds': 'plastisol',
+            'PVC Footwear': 'pvc-footwear', 'CPVC Compounds for Pipes & Fittings': 'cpvc-pipes-fittings',
+            'PVC Flexible Tubing & Suction Hose': 'pvc-tubing-hose', 'WPC-PVC, PVC Foam Board, Edge Banding Tapes, Laminates': 'foam-board-wpc',
+            'Polyolefin / Engg Compound + Masterbatch': 'polyolefin', 'PVC Film': 'pvc-film', 'TPR Compound': 'tpr'}
+APP_PRODUCTS = {
+ 'pvc-pipes-fittings': ['pvc-resin', 'pvc-stabilizer', 'tin-stabilizer', 'stearic-acid', 'calcium-carbonate', 'pe-wax', 'impact-modifier', 'processing-aid'],
+ 'pvc-cable': ['pvc-resin', 'cpw', 'dop', 'calcium-carbonate'],
+ 'pvc-footwear': ['pvc-stabilizer', 'cpw', 'dop'],
+ 'cpvc-pipes-fittings': ['tin-stabilizer'],
+ 'pvc-tubing-hose': ['pvc-stabilizer', 'tin-stabilizer', 'cpw'],
+ 'foam-board-wpc': ['pvc-stabilizer', 'impact-modifier', 'processing-aid'],
+ 'polyolefin': ['pe-masterbatches', 'calcium-carbonate'],
+ 'pvc-film': ['pvc-resin', 'tin-stabilizer', 'cpw', 'dop', 'epoxy-plasticizer', 'pe-masterbatches'],
+}
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogue.py'), encoding='utf-8').read())
 
@@ -355,7 +371,8 @@ def page(path, title, desc, body, cur='', jsonld=None):
     open(fn, 'w', encoding='utf-8', newline='\n').write(doc)
 
 def tile(s):
-    return f'''<a class="ptile reveal" href="{phref(s)}"><span class="ptile-img">{img(f"tile-{s}.webp", P[s][0])}</span><span class="ptile-name">{E(P[s][0])}</span></a>'''
+    da = ' '.join(a for a, ps in APP_PRODUCTS.items() if s in ps)
+    return f'''<a class="ptile reveal" href="{phref(s)}" data-apps="{da}"><span class="ptile-img">{img(f"tile-{s}.webp", P[s][0])}</span><span class="ptile-name">{E(P[s][0])}</span></a>'''
 
 def cta_strip():
     return f'''<section class="cta-strip" style="background-image:url('{{R}}assets/cta-bg.webp')"><div class="container cta-strip-in">
@@ -484,14 +501,23 @@ def about():
 # ---------------- PRODUCTS ----------------
 def products_index():
     tiles = ''.join(f'<div class="pgroup"><div class="pgroup-head reveal"><h3>{E(g)}</h3><p>{E(gd)}</p></div><div class="ptiles">' + ''.join(tile(k) for k, v in P.items() if v[2] == g) + '</div></div>' for g, gd in GROUPS)
-    apps = ''.join(f'<li class="app reveal">{img(f"app-{f}.webp", n) if f else "<span class=app-ph>" + ico('pipe', 64) + "</span>"}<span>{E(n)}</span></li>' for f, n in APPS)
+    def app_li(f, n):
+        pic = img(f"app-{f}.webp", n) if f else "<span class=app-ph>" + ico('pipe', 64) + "</span>"
+        sl = APP_SLUG[n]
+        if not APP_PRODUCTS.get(sl):
+            return f'<li class="app reveal">{pic}<span>{E(n)}</span></li>'
+        c = len(APP_PRODUCTS[sl])
+        return f'<li class="app reveal"><button type="button" class="app-btn" data-app="{sl}" data-name="{E(n)}" aria-pressed="false">{pic}<span>{E(n)}<small>{c} product{"s" if c != 1 else ""}</small></span></button></li>'
+    apps = ''.join(app_li(f, n) for f, n in APPS)
     body = banner('Products', [('Products', None)], 'banner-products.webp') + f'''
 <section class="section"><div class="container">
   <div class="center reveal"><h2 class="h-sec">Our products</h2><p class="sub">Fifteen product lines in five groups, stocked in Kolkata. Select a product for grades, brands and packing.</p></div>
-  {tiles}
+  <div class="pfilter" id="pfilter" hidden><p class="pfilter-t" role="status" aria-live="polite" tabindex="-1">Products for <strong></strong></p><button type="button" class="btn btn-ghost pfilter-x">Show all products</button></div>
+  <p class="pfilter-none" hidden>No products match this application yet. <a href="{{R}}contact/#form">Ask us</a>.</p>
+  <div id="pgroups">{tiles}</div>
 </div></section>
-<section class="section tint"><div class="container">
-  <div class="center reveal"><h2 class="h-sec">Applications</h2></div>
+<section class="section tint" id="applications"><div class="container">
+  <div class="center reveal"><h2 class="h-sec">Applications</h2><p class="sub">Select an application to see the products we supply for it.</p></div>
   <ul class="apps">{apps}</ul>
 </div></section>
 {cta_strip()}
